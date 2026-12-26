@@ -12,7 +12,7 @@ const fmt=s=>s.replace(/\^(\d+)/g,(_,n)=>[...n].map(d=>'⁰¹²³⁴⁵⁶⁷⁸
 let code,g,H,a,page,subs,L,N,only=false
 const pref=(k,v)=>{try{if(v==null)return localStorage.getItem('alg-'+k);localStorage.setItem('alg-'+k,v)}catch{}}
 const set=S=>'{ '+S.map(i=>math(tex(L[i]))).join(', ')+' }'
-const hint={explorar:'Combine dois movimentos. Observe o resultado e descubra como desfazer cada um.',grafo:'Cada ponto representa um elemento. Siga as setas usando os botões abaixo do desenho.',subgrupos:'Escolha alguns elementos. Descubra quais outros aparecem ao repetir a operação.',classes:'O que muda quando você aplica o mesmo movimento antes ou depois de cada elemento de um subgrupo?',reticulado:'Toque em um ponto para selecionar um subgrupo. Subir por uma linha leva a um subgrupo maior que o contém.',tabela:'Escolha uma célula para comparar o produto da linha pela coluna com o produto na ordem inversa.',quociente:'Podemos tratar cada classe como um único elemento? Teste diferentes subgrupos.',geometria:'Escolha um movimento e aplique-o. Experimente a inversa para desfazer o último movimento.'}
+const hint={explorar:'Combine dois movimentos. Observe o resultado e descubra como desfazer cada um.',grafo:'Cada ponto representa um elemento. Siga as setas usando os botões abaixo do desenho.',subgrupos:'Escolha alguns elementos. Descubra quais outros aparecem ao repetir a operação.',classes:'O que muda quando você aplica o mesmo movimento antes ou depois de cada elemento de um subgrupo?',reticulado:'Toque em um ponto para selecionar um subgrupo. Subir por uma linha leva a um subgrupo maior que o contém.',tabela:'Escolha uma célula para comparar o produto da linha pela coluna com o produto na ordem inversa.',quociente:'Podemos tratar cada classe como um único elemento? Teste diferentes subgrupos.',geometria:'Escolha um movimento e aplique-o. Para desfazer, aplique a inversa do mesmo movimento.'}
 const options=(arr,v)=>arr.map((x,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+x+'</option>').join('')
 function change(c,h,x){
  c=c.trim().toUpperCase().replace(/[×]/g,'X').replace(/\s/g,'')
@@ -93,11 +93,15 @@ function explore(el){
  el.innerHTML=`<div class="facts">${[['Ordem',N],['Expoente',g.exp],['Neutro',math(tex(L[0]))],['Abeliano',g.abelian?'Sim':'Não']].map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join('')}</div>
  <div class="panel"><h2>Combine dois elementos</h2>
  <div class="row"><label>a <select id="a">${options(L,a)}</select></label>${g.op}<label>b <select id="b">${options(L,g.gens[1]||a)}</select></label><strong id="result" aria-live="polite"></strong></div>
- <div id="props" class="formula"></div><details><summary>Geradores e relações</summary>Geradores ${set(g.gens)} · ${g.relation.includes("=")?math(tex(fmt(g.relation))):g.relation}</details><button id="cyclic">Explorar ⟨a⟩</button></div>
+ <div class="examples" id="sequence"></div><div id="props" class="formula"></div><details><summary>Geradores e relações</summary>Geradores ${set(g.gens)} · ${g.relation.includes("=")?math(tex(fmt(g.relation))):g.relation}</details><button id="cyclic">Explorar ⟨a⟩</button></div>
  <div class="panel"><h2>Elementos</h2><input type="search" placeholder="Buscar elemento" aria-label="Buscar elemento"><p class="muted">Cada elemento aparece com sua ordem. Selecione um para usá-lo como a.</p><div class="chips"></div></div>`
  function update(){
  a=+$('#a').value;sync()
  $('#result').innerHTML=math('='+tex(L[g.mul(a,+$('#b').value)]))
+ if(code==='D3'){
+  const b=+$('#b').value
+  $('#sequence').innerHTML=[0,b,g.mul(a,b)].map((k,i)=>'<div>'+mini(k)+'<br>'+['Início','Aplique '+math(tex(L[b])),'Depois '+math(tex(L[a]))][i]+'</div>').join('<span aria-hidden="true">→</span>')
+ }
  const v=tex(L[a])
  $('#props').innerHTML='Ordem '+math('\\operatorname{ord}('+v+')='+g.orders[a])+' · Inverso '+math(tex(L[g.inv[a]]))+'<br>Subgrupo gerado '+math('\\langle '+v+'\\rangle=')+set(generated(g,[a]))
  el.querySelectorAll('.chips button').forEach((b,i)=>b.classList.toggle('active',i===a))

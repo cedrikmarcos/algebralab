@@ -27,7 +27,9 @@ export function table(el, g, H = [0], only = false) {
   function setSelection() {
     const ab = g.mul(a,b), ba = g.mul(b,a)
     const product=(x,y)=>math(tex(g.labels[x]+' '+g.op+' '+g.labels[y]+' = '+g.labels[g.mul(x,y)]))
-    get('output').innerHTML=product(a,b)+' &nbsp; · &nbsp; '+product(b,a)+'<br><small>'+(ab===ba?'A ordem não alterou o resultado.':'A ordem mudou o resultado.')+'</small>'
+    const show=(i,j)=>'<span class="product">'+mini(g.mul(i,j))+product(i,j)+'</span>'
+    if(g.name==='D3')get('output').innerHTML='<span class="examples">'+show(a,b)+show(b,a)+'</span><small>'+(ab===ba?'Os vértices terminam nas mesmas posições.':'Compare as letras. Trocar a ordem mudou o resultado.')+'</small>'
+    else get('output').innerHTML=product(a,b)+' &nbsp; · &nbsp; '+product(b,a)+'<br><small>'+(ab===ba?'A ordem não alterou o resultado.':'A ordem mudou o resultado.')+'</small>'
     for (const node of grid.querySelectorAll('[data-r],[data-c]')) {
       const r = node.dataset.r, c = node.dataset.c
       node.toggleAttribute('data-cross', Number(r) === a || Number(c) === b)

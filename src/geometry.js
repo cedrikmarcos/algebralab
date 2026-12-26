@@ -1,6 +1,6 @@
 const tau = 2*Math.PI
 const range = n => Array.from({length:n}, (_,i) => i)
-const color = i => `hsl(${(207+i*137.508)%360} 58% 38%)`
+const color = i => ['#5044c9','#b94b44','#16766c'][i] || `hsl(${(207+i*137.508)%360} 58% 38%)`
 const letter = i => (i>=26 ? "A" : "")+String.fromCharCode(65+i%26)
 const vertex = (i,n) => [240-110*Math.sin(tau*i/n),148-110*Math.cos(tau*i/n)]
 const option = (text,i) => `<option value="${i}">${text}</option>`

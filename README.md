@@ -7,11 +7,12 @@ Laboratório interativo de teoria dos grupos, em português. Escolha um grupo fi
 Na raiz do repositório, use Node.js 24 para executar os testes e gerar a aplicação.
 
 ```sh
+npm install --ignore-scripts
 npm test
 npm run build
 ```
 
-Abra `dist/index.html` no navegador. O arquivo reúne a interface e o código de cálculo e pode ser usado offline. Os comandos equivalentes para quem tem apenas o executável do Node são `node --test "tests/*.mjs"` e `node build.mjs`.
+Abra `dist/index.html` no navegador. O arquivo reúne a interface e o código de cálculo e pode ser usado offline. Com as dependências instaladas, os comandos equivalentes são `node --test "tests/*.mjs"` e `node build.mjs`.
 
 ## Experimento com o triângulo
 
@@ -29,3 +30,4 @@ O núcleo trabalha com grupos finitos de ordem entre 1 e 256. A notação Dn des
 [Usar o AlgebraLab](https://cedrikmarcos.github.io/algebralab/) · [Convenções e algoritmos](MATHEMATICAL_SPECIFICATION.md) · [Estado da versão](PROGRESS.md)
 
 Os testes de navegador em tests/browser.js usam Playwright no GitHub Actions. Para atualizar o site, gere dist/index.html, copie para index.html na raiz e valide os testes antes de integrar em main.
+

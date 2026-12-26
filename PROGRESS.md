@@ -1,5 +1,11 @@
-# Fase 6 · publicação e validação
-Oito ferramentas integradas, guia, modo escuro, URLs de compartilhamento e build portátil. Publicação configurada pelo GitHub Pages na raiz de main. Verifique o resultado de cada revisão na aba Actions. Atualize index.html a partir de dist/index.html ao alterar as fontes.
-A validação inicial passou nos 27 testes matemáticos e nos fluxos de navegador nas larguras 390 e 1280. Os testes subsequentes incluem os downloads.
-Limitações: telas emuladas em Chrome, sem auditoria formal de WCAG ou Lighthouse. A configuração compartilhada inclui grupo, subgrupo, elemento e ferramenta, sem posição de vértices ou histórico de passos. Diagramas densos podem exigir zoom e filtros. Próximo passo recomendado: validar em Safari e Android físicos com leitores de tela.
-A coordenação da sessão completou a especificação após interrupção da revisão por cota. Foram usados subagentes GPT-6.2 Astra em lotes para matemática, núcleo, grafos, design, interface, geometria, guia, auditoria e infraestrutura. A revisão independente de acessibilidade foi iniciada e não entregou relatório.
+# Experiência introdutória
+
+A página inicial usa D₃. Gire o triângulo três vezes, reflita duas vezes e compare as duas ordens de composição. As seis posições também podem ser selecionadas diretamente. Explorar abre as oito ferramentas. O guia explica as atividades e permite repeti-las.
+
+A tabela e o explorador exibem as posições dos vértices para D₃. A comparação das classes inclui um cálculo por elemento e miniaturas. As expressões principais são compostas em LaTeX com KaTeX local. Seletores nativos, rótulos SVG e arquivos CSV continuam em texto simples.
+
+## Validação
+São executados os testes de álgebra e os fluxos de navegador em larguras 360, 390 e 1280. A saída empacotada fica disponível nos artefatos do workflow. A etapa de empacotamento só altera index.html na branch experiencia depois de passar nos testes. A publicação usa main.
+
+## Limites
+Chrome emulado não substitui um teste com dispositivos físicos e leitores de tela. Sugestão para a próxima revisão: observar uma turma de iniciantes completando as três atividades sem ajuda. A URL preserva o grupo, subgrupo, elemento e ferramenta, mas não o histórico dos movimentos.

@@ -3,7 +3,7 @@ import {triangle} from './triangle.js'
 import {math,tex} from './math.js'
 const paths={left:'M19 12H5m6-6-6 6 6 6',right:'M5 12h14m-6-6 6 6-6 6',spin:'M4 10a8 8 0 1 1 1 7M4 4v6h6',mirror:'M12 2v3m0 4v6m0 4v3M8 6l-6 12h6ZM16 6l6 12h-6Z',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8'}
 const icon=id=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>'
-function mini(k){
+export function mini(k){
  const xy=[[42,13],[14,60],[70,60]]
  return '<svg aria-hidden="true" viewBox="0 0 84 74"><path d="M42 13 14 60H70Z" stroke="#938bcf" stroke-width="2.5" fill="#eae7ff"/>'+['#5044c9','#b94b44','#16766c'].map((c,i)=>{
  const [x,y]=xy[(k%3+(k<3?i:-i)+3)%3]
