@@ -61,6 +61,7 @@ button.primary,.lab button.primary{background:#594bce;color:white;border-color:#
 @media(max-width:360px){nav{gap:0}#brand{font-size:17px}nav button{font-size:13px}#brand svg{width:23px}.moves button{font-size:13px}}
 
 
+.examples{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,30px);text-align:center;font-size:14px;margin:14px 0}.examples svg{width:clamp(52px,8vw,82px)}.product{display:flex;align-items:center;gap:10px}.ct-answer{text-align:center}.lab #props{font:16px/1.9 "Segoe UI",system-ui,sans-serif;margin:12px 0}.lab .formula{font-family:inherit;font-size:16px}.lab .katex{white-space:normal}.lab .katex .base{white-space:nowrap}@media(max-width:550px){.product{flex-direction:column}.examples{font-size:13px;justify-content:space-evenly}.lab button{overflow-wrap:anywhere}}
 .ag-tools,.ag-actions,.ag-walk,.ag-group,.ag-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
 .ag-tools{margin-bottom:.7rem}
 .ag-label{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem}
@@ -478,7 +479,7 @@ function triangle(el, g, report) {
 }
 
 return {triangle}})();
-const {home}=(()=>{
+const {mini,home}=(()=>{
 
 
 
@@ -553,7 +554,7 @@ function home(el,go){
  lesson(0)
 }
 
-return {home}})();
+return {mini,home}})();
 const {graph,lattice}=(()=>{
 
 
@@ -831,7 +832,7 @@ return {graph,lattice}})();
 const {geometry}=(()=>{
 const tau = 2*Math.PI
 const range = n => Array.from({length:n}, (_,i) => i)
-const color = i => `hsl(${(207+i*137.508)%360} 58% 38%)`
+const color = i => ['#5044c9','#b94b44','#16766c'][i] || `hsl(${(207+i*137.508)%360} 58% 38%)`
 const letter = i => (i>=26 ? "A" : "")+String.fromCharCode(65+i%26)
 const vertex = (i,n) => [240-110*Math.sin(tau*i/n),148-110*Math.cos(tau*i/n)]
 const option = (text,i) => `<option value="${i}">${text}</option>`
@@ -946,11 +947,11 @@ function guide(el, go) {
   const m = strings => math(String.raw(strings))
   const steps = [
     ['geometria', 'D3', '1. Veja as simetrias do triângulo', 'Uma simetria move a figura e a deixa exatamente sobreposta a si mesma. No triângulo equilátero, r gira 120° no sentido anti-horário e s reflete no eixo vertical.', `${m`r(A)=B, r(B)=C, r(C)=A`}.`, 'No experimento, aplique r uma, duas e três vezes. Conte quando a figura volta ao início.'],
-    ['explorar', 'D3', '2. Combine movimentos', 'Compor significa fazer uma transformação e depois outra. A ordem importa: primeiro se aplica a transformação à direita.', `${m`s r s = r^{-1}`}.`, 'Compare s seguido de r com r seguido de s na figura. Anote se chegam ao mesmo resultado.'],
-    ['grafo', 'C6', '3. Encontre o neutro e os inversos', 'O neutro não muda nada. O inverso desfaz um movimento; juntos, movimento e inverso dão o neutro.', `${m`a^6=e`}: três giros completam uma volta.`, 'No ciclo C6, siga o gerador até retornar ao neutro e identifique o inverso de um passo.'],
+    ['explorar', 'D3', '2. Combine movimentos', 'Compor significa fazer uma transformação e depois outra. A ordem importa: primeiro se aplica a transformação à direita.', `${m`s r s = r^{-1}`}.`, 'Escolha r e s como fatores. Troque os dois e compare os resultados.'],
+    ['grafo', 'C6', '3. Encontre o neutro e os inversos', 'O neutro não muda nada. O inverso desfaz um movimento; juntos, movimento e inverso dão o neutro.', `${m`a^6=e`}: seis passos de 60° completam uma volta.`, 'No ciclo C6, siga o gerador até retornar ao neutro e identifique o inverso de um passo.'],
     ['subgrupos', 'Z12', '4. Reconheça um subgrupo', 'Um subgrupo é um subconjunto que também forma grupo com a mesma operação: inclui o neutro e permanece fechado ao combinar seus elementos e tomar inversos.', `${m`\langle 4\rangle=\{0,4,8\}`} em soma módulo 12.`, 'Selecione 4 no experimento e confira quais elementos ele gera.'],
     ['classes', 'D3', '5. Agrupe por classes', 'Uma classe lateral é um conjunto obtido ao combinar um elemento fixo com todos os elementos de um subgrupo.', `${m`aH=\{ah:h\in H\}`}.`, 'Escolha um subgrupo de ordem 2 em D3 e compare as classes esquerda e direita de uma rotação.'],
-    ['reticulado', 'V4', '6. Compare subgrupos', 'O reticulado desenha subgrupos como pontos. Uma linha indica que um subgrupo está contido no outro.', `${m`\{e\}\subset H\subset V_4`}.`, 'Encontre os subgrupos de ordem 2 de V4 e conte os caminhos até o grupo inteiro.'],
+    ['reticulado', 'V4', '6. Compare subgrupos', 'O reticulado desenha subgrupos como pontos. Uma linha liga um subgrupo a outro que o contém sem nenhum subgrupo intermediário.', `${m`\{e\}\subset H\subset V_4`}.`, 'Encontre os subgrupos de ordem 2 de V4 e conte os caminhos até o grupo inteiro.'],
     ['tabela', 'D3', '7. Leia uma tabela de Cayley', 'Cada célula mostra o resultado de combinar o elemento da linha com o da coluna. Simetria na diagonal significa que a ordem não altera o resultado.', `${m`ab=ba`}; se isso vale para todos, o grupo é abeliano.`, 'Compare uma rotação e uma reflexão em D3, trocando a ordem dos fatores.'],
     ['quociente', 'Z12', '8. Construa um quociente', 'Um grupo quociente agrupa elementos que diferem por um elemento do subgrupo escolhido. Ele só funciona quando o subgrupo é normal.', `${m`G/H`}.`, 'Escolha em Z12 o subgrupo de ordem 3 e observe as classes e a operação entre elas.']
   ]
@@ -962,6 +963,7 @@ function guide(el, go) {
     button.onclick = () => go(button.dataset.lesson, button.dataset.code)
   })
 }
+
 
 return {guide}})();
 const {table}=(()=>{
@@ -994,7 +996,9 @@ function table(el, g, H = [0], only = false) {
   function setSelection() {
     const ab = g.mul(a,b), ba = g.mul(b,a)
     const product=(x,y)=>math(tex(g.labels[x]+' '+g.op+' '+g.labels[y]+' = '+g.labels[g.mul(x,y)]))
-    get('output').innerHTML=product(a,b)+' &nbsp; · &nbsp; '+product(b,a)+'<br><small>'+(ab===ba?'A ordem não alterou o resultado.':'A ordem mudou o resultado.')+'</small>'
+    const show=(i,j)=>'<span class="product">'+mini(g.mul(i,j))+product(i,j)+'</span>'
+    if(g.name==='D3')get('output').innerHTML='<span class="examples">'+show(a,b)+show(b,a)+'</span><small>'+(ab===ba?'Os vértices terminam nas mesmas posições.':'Compare as letras. Trocar a ordem mudou o resultado.')+'</small>'
+    else get('output').innerHTML=product(a,b)+' &nbsp; · &nbsp; '+product(b,a)+'<br><small>'+(ab===ba?'A ordem não alterou o resultado.':'A ordem mudou o resultado.')+'</small>'
     for (const node of grid.querySelectorAll('[data-r],[data-c]')) {
       const r = node.dataset.r, c = node.dataset.c
       node.toggleAttribute('data-cross', Number(r) === a || Number(c) === b)
@@ -1266,7 +1270,7 @@ const fmt=s=>s.replace(/\^(\d+)/g,(_,n)=>[...n].map(d=>'⁰¹²³⁴⁵⁶⁷⁸
 let code,g,H,a,page,subs,L,N,only=false
 const pref=(k,v)=>{try{if(v==null)return localStorage.getItem('alg-'+k);localStorage.setItem('alg-'+k,v)}catch{}}
 const set=S=>'{ '+S.map(i=>math(tex(L[i]))).join(', ')+' }'
-const hint={explorar:'Combine dois movimentos. Observe o resultado e descubra como desfazer cada um.',grafo:'Cada ponto representa um elemento. Siga as setas usando os botões abaixo do desenho.',subgrupos:'Escolha alguns elementos. Descubra quais outros aparecem ao repetir a operação.',classes:'O que muda quando você aplica o mesmo movimento antes ou depois de cada elemento de um subgrupo?',reticulado:'Toque em um ponto para selecionar um subgrupo. Subir por uma linha leva a um subgrupo maior que o contém.',tabela:'Escolha uma célula para comparar o produto da linha pela coluna com o produto na ordem inversa.',quociente:'Podemos tratar cada classe como um único elemento? Teste diferentes subgrupos.',geometria:'Escolha um movimento e aplique-o. Experimente a inversa para desfazer o último movimento.'}
+const hint={explorar:'Combine dois movimentos. Observe o resultado e descubra como desfazer cada um.',grafo:'Cada ponto representa um elemento. Siga as setas usando os botões abaixo do desenho.',subgrupos:'Escolha alguns elementos. Descubra quais outros aparecem ao repetir a operação.',classes:'O que muda quando você aplica o mesmo movimento antes ou depois de cada elemento de um subgrupo?',reticulado:'Toque em um ponto para selecionar um subgrupo. Subir por uma linha leva a um subgrupo maior que o contém.',tabela:'Escolha uma célula para comparar o produto da linha pela coluna com o produto na ordem inversa.',quociente:'Podemos tratar cada classe como um único elemento? Teste diferentes subgrupos.',geometria:'Escolha um movimento e aplique-o. Para desfazer, aplique a inversa do mesmo movimento.'}
 const options=(arr,v)=>arr.map((x,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+x+'</option>').join('')
 function change(c,h,x){
  c=c.trim().toUpperCase().replace(/[×]/g,'X').replace(/\s/g,'')
@@ -1347,11 +1351,15 @@ function explore(el){
  el.innerHTML=`<div class="facts">${[['Ordem',N],['Expoente',g.exp],['Neutro',math(tex(L[0]))],['Abeliano',g.abelian?'Sim':'Não']].map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join('')}</div>
  <div class="panel"><h2>Combine dois elementos</h2>
  <div class="row"><label>a <select id="a">${options(L,a)}</select></label>${g.op}<label>b <select id="b">${options(L,g.gens[1]||a)}</select></label><strong id="result" aria-live="polite"></strong></div>
- <div id="props" class="formula"></div><details><summary>Geradores e relações</summary>Geradores ${set(g.gens)} · ${g.relation.includes("=")?math(tex(fmt(g.relation))):g.relation}</details><button id="cyclic">Explorar ⟨a⟩</button></div>
+ <div class="examples" id="sequence"></div><div id="props" class="formula"></div><details><summary>Geradores e relações</summary>Geradores ${set(g.gens)} · ${g.relation.includes("=")?math(tex(fmt(g.relation))):g.relation}</details><button id="cyclic">Explorar ⟨a⟩</button></div>
  <div class="panel"><h2>Elementos</h2><input type="search" placeholder="Buscar elemento" aria-label="Buscar elemento"><p class="muted">Cada elemento aparece com sua ordem. Selecione um para usá-lo como a.</p><div class="chips"></div></div>`
  function update(){
  a=+$('#a').value;sync()
  $('#result').innerHTML=math('='+tex(L[g.mul(a,+$('#b').value)]))
+ if(code==='D3'){
+  const b=+$('#b').value
+  $('#sequence').innerHTML=[0,b,g.mul(a,b)].map((k,i)=>'<div>'+mini(k)+'<br>'+['Início','Aplique '+math(tex(L[b])),'Depois '+math(tex(L[a]))][i]+'</div>').join('<span aria-hidden="true">→</span>')
+ }
  const v=tex(L[a])
  $('#props').innerHTML='Ordem '+math('\\operatorname{ord}('+v+')='+g.orders[a])+' · Inverso '+math(tex(L[g.inv[a]]))+'<br>Subgrupo gerado '+math('\\langle '+v+'\\rangle=')+set(generated(g,[a]))
  el.querySelectorAll('.chips button').forEach((b,i)=>b.classList.toggle('active',i===a))
