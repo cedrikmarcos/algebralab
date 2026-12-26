@@ -63,7 +63,7 @@ export function geometry(el,g,code) {
   }
   function describe(prefix) {
     const label=g.labels[current]
-    result.textContent=`${prefix} · Ordem de ${label} = ${g.orders[current]}`
+    result.innerHTML=(prefix.startsWith('Identidade')?'Identidade '+math(tex(label)):math(tex(prefix)))+' · Ordem '+math(String(g.orders[current]))
     const index=i=>((current%n+(dihedral && current>=n?-i:i))%n+n)%n
     const pairs=g.perms ? g.perms[current].map((d,i)=>`${i+1} → ${d+1}`) : range(n).map(i=>`${letter(i)} → ${letter(index(i))}`)
     mapping.textContent=(g.perms ? "Ciclos: "+(label==="e"?"identidade":label)+". Imagens: " : "Posições dos vértices: ")+pairs.join(", ")+"."

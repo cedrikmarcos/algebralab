@@ -1,20 +1,41 @@
 name: Testes e build
-
 on: [push, pull_request]
-
 permissions:
   contents: read
-
 jobs:
   verificar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm run build
-      - run: test -s dist/index.html
-      - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: CHROME_PATH=$(which google-chrome) node tests/browser.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: algebralab
+          path: dist/index.html
+  empacotar:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/experiencia'
+    needs: verificar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: algebralab
+          path: dist
+      - run: |
+          cp dist/index.html index.html
+          git add index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || (git commit -m "Empacota aplicação validada com KaTeX e fontes locais" && git push origin HEAD:experiencia)
+

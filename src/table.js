@@ -16,7 +16,7 @@ export function table(el, g, H = [0], only = false) {
     .ct-grid button[aria-pressed=true]{outline:3px solid #233f65;outline-offset:-3px}
     .ct-answer{display:block;margin:16px 0;padding:12px 16px;background:var(--soft);border-radius:8px}
     </style><div class="row"><label>Ordenar por <select data-sort><option value="natural">Ordem natural</option><option value="order">Ordem do elemento</option><option value="label">Rótulo</option><option value="sub">Subgrupo primeiro</option></select></label>
-    <label><input type="checkbox" data-only>Apenas H</label><label><input type="checkbox" checked data-color>Cores por resultado</label>
+    <label><input type="checkbox" data-only>Apenas H</label><label><input type="checkbox" data-color>Cores por resultado</label>
     <button type="button" data-csv>Exportar CSV</button><button type="button" data-svg>Exportar SVG</button></div>
     <output class="ct-answer" aria-live="polite"></output><div class="row" data-pages></div>
     <div class="ct-scroll"><table class="ct-grid" aria-label="Tabela de Cayley"></table></div>
@@ -26,7 +26,8 @@ export function table(el, g, H = [0], only = false) {
   scope.checked = only
   function setSelection() {
     const ab = g.mul(a,b), ba = g.mul(b,a)
-    get('output').textContent = g.labels[a]+' '+g.op+' '+g.labels[b]+' = '+g.labels[ab]+'  |  '+g.labels[b]+' '+g.op+' '+g.labels[a]+' = '+g.labels[ba]+'. '+(ab === ba ? 'Os elementos comutam.' : 'Os elementos não comutam.')
+    const product=(x,y)=>math(tex(g.labels[x]+' '+g.op+' '+g.labels[y]+' = '+g.labels[g.mul(x,y)]))
+    get('output').innerHTML=product(a,b)+' &nbsp; · &nbsp; '+product(b,a)+'<br><small>'+(ab===ba?'A ordem não alterou o resultado.':'A ordem mudou o resultado.')+'</small>'
     for (const node of grid.querySelectorAll('[data-r],[data-c]')) {
       const r = node.dataset.r, c = node.dataset.c
       node.toggleAttribute('data-cross', Number(r) === a || Number(c) === b)
@@ -35,7 +36,7 @@ export function table(el, g, H = [0], only = false) {
   }
   function header(row, i, axis) {
     const th = document.createElement('th')
-    th.textContent = g.labels[i]
+    th.innerHTML = math(tex(g.labels[i]))
     th.scope = axis === 'r' ? 'row' : 'col'
     th.dataset[axis] = i
     th.classList.toggle('ct-h',members.has(i))
@@ -73,7 +74,7 @@ export function table(el, g, H = [0], only = false) {
       header(row,i,'r')
       for (const j of cols) {
         const value = g.mul(i,j), button = document.createElement('button')
-        button.type = 'button'; button.dataset.r = i; button.dataset.c = j; button.textContent = g.labels[value]
+        button.type = 'button'; button.dataset.r = i; button.dataset.c = j; button.innerHTML = math(tex(g.labels[value]))
         button.setAttribute('aria-label',g.labels[i]+' '+g.op+' '+g.labels[j]+' = '+g.labels[value])
         button.style.background = color.checked ? cellColor(value) : '#f5f7fa'
         button.classList.toggle('ct-inv',value===0)
