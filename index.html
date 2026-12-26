@@ -37,7 +37,7 @@ main,nav{width:min(1110px,91%)}nav{gap:22px;min-height:72px;position:relative}na
 button,select,input{font-family:inherit;font-size:14px;transition:background .16s,border-color .16s}button{font-weight:550}
 button.primary,.lab button.primary{background:#594bce;color:white;border-color:#594bce}button.primary:hover{background:#4537b5}
 .lesson{display:grid;grid-template-columns: .91fr 1.16fr;grid-template-rows:auto auto;column-gap:7%;align-items:center;margin:clamp(34px,6vh,76px) 0 44px}
-.story{align-self:end}.eyeline{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:12px;letter-spacing:1.45px;text-transform:uppercase;font-weight:650}.eyeline span{width:24px;height:1px;background:currentColor}.eyeline .katex{font-size:18px;letter-spacing:0}
+.story{align-self:end}.eyeline{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:12px;letter-spacing:1.45px;text-transform:uppercase;font-weight:650}.eyeline > span:empty{width:24px;height:1px;background:currentColor}.eyeline .katex{font-size:18px;letter-spacing:0}
 .story h1{font:500 clamp(38px,4.5vw,60px)/1.12 Georgia,serif;letter-spacing:-.047em;margin:19px 0 15px}
 #prompt{font-size:18px;color:var(--muted);line-height:1.62;max-width:38ch;margin:0}.response{align-self:start;min-width:0}
 #feedback{margin:28px 0 26px;border-left:3px solid #b6abfb;padding:0 0 0 19px;min-height:101px}
@@ -62,6 +62,7 @@ button.primary,.lab button.primary{background:#594bce;color:white;border-color:#
 
 
 .examples{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,30px);text-align:center;font-size:14px;margin:14px 0}.examples svg{width:clamp(52px,8vw,82px)}.product{display:flex;align-items:center;gap:10px}.ct-answer{text-align:center}.lab #props{font:16px/1.9 "Segoe UI",system-ui,sans-serif;margin:12px 0}.lab .formula{font-family:inherit;font-size:16px}.lab .katex{white-space:normal}.lab .katex .base{white-space:nowrap}@media(max-width:550px){.product{flex-direction:column}.examples{font-size:13px;justify-content:space-evenly}.lab button{overflow-wrap:anywhere}}
+
 .ag-tools,.ag-actions,.ag-walk,.ag-group,.ag-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
 .ag-tools{margin-bottom:.7rem}
 .ag-label{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem}
