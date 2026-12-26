@@ -11,6 +11,7 @@ for(const width of [360,390,1280]){
  await p.goto(pathToFileURL('dist/index.html').href)
  await p.locator('#eq .katex').waitFor()
  await p.evaluate(()=>document.fonts.ready.then(()=>true))
+ assert.ok(await p.locator('.eyeline .katex').evaluate(el=>el.getBoundingClientRect().height>10 && getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'))
  assert.equal(await p.locator('[data-sym]').count(),6)
  for(let j=0;j<3;j++)await p.locator('#rotate').click()
  await p.locator('#rotate:enabled').waitFor()
@@ -64,4 +65,5 @@ for(const width of [360,390,1280]){
  assert.equal(await p.locator('.katex-error').count(),0); assert.equal(errors.length,0); await p.close()
 }
 }finally{await browser.close()}
+
 
