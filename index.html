@@ -1,0 +1,1254 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AlgebraLab · Teoria dos grupos</title><style>:root{--ink:#192d47;--accent:#29598e;--line:#d9e2ed;--surface:white;--muted:#52667d;--bg:#f8fafc;--soft:#e3edfa;color-scheme:light}
+html.dark{--ink:#e6edf8;--accent:#a2cbff;--line:#37475d;--surface:#192231;--muted:#b5c5d9;--bg:#101721;--soft:#263d59;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}header{background:var(--surface);border-bottom:1px solid var(--line)}
+nav,main{width:min(1180px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{min-height:76px;gap:18px}main{padding-bottom:64px;outline:none}button,input,select{font:inherit;font-size:15px;min-height:44px;max-width:100%;border-radius:9px;padding:8px 13px;border:1px solid var(--line);color:var(--ink);background:var(--surface)}button,select,summary{cursor:pointer}button{font-weight:550}button:hover,button.active,button[aria-pressed=true]{color:var(--accent);background:var(--soft)}:focus-visible{outline:3px solid #bc7718;outline-offset:3px}nav button{border:0;background:none;display:flex;align-items:center}#brand{margin-right:auto;padding:0;font-weight:700;font-size:24px;letter-spacing:-1px}#brand svg{margin-right:10px}#brand span,#brand svg,nav button.current{color:var(--accent)}#theme{border:1px solid var(--line);padding:10px}.dark #theme{background:var(--soft)}
+.panel{background:var(--surface);padding:clamp(16px,2.4vw,30px);border:1px solid var(--line);border-radius:16px;margin:16px 0;min-width:0;overflow-wrap:anywhere}.muted,small{color:var(--muted)}.lab h1{font:500 clamp(32px,4vw,48px)/1.1 Georgia;margin:20px 0}.lab h2{font:500 26px Georgia;margin:0 0 16px}.lab{padding-top:24px}.lab p{max-width:80ch}.lab .row+.row{margin-top:12px}.lab label{display:inline-flex;gap:7px;align-items:center;flex-wrap:wrap;max-width:100%}.lab input[type=checkbox]{min-height:22px;width:20px}.lab .primary{background:#29598e;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr));gap:14px}.formula{background:var(--soft);padding:16px;border-radius:12px;font:22px/1.5 Georgia;overflow-wrap:anywhere}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{min-width:44px}.lab details{margin:14px 0}.lab summary{font-weight:600;padding:10px 0}.lab .row>*{min-width:0}.lab svg{max-width:100%}.lab select{max-width:100%}button:disabled{opacity:.55;cursor:default}.lab .tabs{display:flex;overflow:auto;gap:8px;padding:5px 3px}.tabs button{white-space:nowrap}
+@media(max-width:680px){nav{gap:2px;min-height:64px}nav button{padding:6px;font-size:14px}#brand{font-size:19px}#brand svg{width:26px;margin-right:5px}#first{display:none}#theme{padding:6px;border:none}main,nav{width:94%}.lab .row{gap:6px}.lab input,.lab select{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+.home { color:var(--ink,#172538); font-family:"Segoe UI",sans-serif; }
+.home,.home * { box-sizing:border-box; }
+.home button,.home select { font-family:inherit; }
+.home button { cursor:pointer; }
+.home button:focus-visible,.home select:focus-visible { outline:3px solid #688fe1; outline-offset:4px; }
+.home .h-hero { display:grid; grid-template-columns:1.12fr 1fr; gap:clamp(30px,5vw,80px); align-items:center; padding:43px 0 45px; border-bottom:1px solid var(--line,#dfe4eb); }
+.home .h-intro { padding-bottom:5px; }
+.home .h-kicker { display:flex; align-items:center; gap:10px; color:var(--accent,#315eb7); font-size:10px; letter-spacing:.145em; font-weight:700; text-transform:uppercase; }
+.home .h-kicker span { width:24px; height:2px; background:currentColor; }
+.home h1,.home h2 { color:var(--ink,#172538); font-family:Georgia,"Times New Roman",serif; font-weight:400; }
+.home h1 { margin:20px 0; font-size:clamp(52px,5.35vw,80px); line-height:1.02; letter-spacing:-.058em; }
+.home h1 em { color:var(--accent,#315eb7); font-weight:400; }
+.home .h-intro p { max-width:460px; color:var(--muted,#596574); margin:0; font-size:16px; line-height:1.68; }
+.home .h-actions { display:flex; align-items:center; gap:12px; margin-top:26px; }
+.home .h-actions button { height:43px; display:inline-flex; align-items:center; justify-content:center; gap:11px; font-size:14px; font-weight:600; border-radius:7px; padding:0 19px; }
+.home .h-primary { background:#315db6; color:white; border:1px solid #315db6; }
+.home .h-primary:hover { background:#244d9d; }
+.home .h-guide { background:var(--surface,#fff); border:1px solid var(--line,#d7dfe7); color:var(--ink,#243246); }
+.home .h-guide:hover,.home .h-figure select:hover { border-color:var(--accent,#315eb7); }
+.home .h-actions svg { width:17px; height:17px; }
+.home .h-figure { margin:0; overflow:hidden; border:1px solid var(--line,#dce3ed); border-radius:12px; background-color:#f3f6fb; background-image:radial-gradient(#c9d3e2 .8px,transparent .9px); background-size:12px 12px; }
+.home .h-figure-top { display:flex; justify-content:space-between; align-items:center; padding:15px 18px 0; gap:8px; }
+.home .h-figure-top strong { font-size:13px; font-weight:650; }
+.home .h-figure select { font-size:12px; border:1px solid var(--line,#d4deea); background:var(--surface,#fff); color:var(--ink,#253348); border-radius:5px; padding:5px 7px; cursor:pointer; }
+.home .h-plot { display:grid; place-items:center; padding:1px 0 0; }
+.home .h-graph { width:100%; height:clamp(230px,21.2vw,305px); display:block; overflow:visible; }
+.home .h-rotation,.home .h-reflection { fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.home .h-rotation { stroke:#6081bd; stroke-width:1.8; }
+.home .h-reflection { stroke:#ba9482; stroke-width:1.8; stroke-dasharray:4 4; }
+.home .h-head { stroke-width:2; }
+.home .h-node-label { font:italic 16px Georgia,serif; fill:#263247; }
+.home figcaption { display:flex; align-items:center; justify-content:center; gap:5px; padding:5px 10px 13px; font-size:11px; color:var(--muted,#536579); }
+.home figcaption i { font-family:Georgia,serif; font-size:13px; }
+.home .h-key { width:18px; margin-right:2px; }
+.home .h-key-r { border-top:2px solid #6081bd; }
+.home .h-key-s { border-top:2px dashed #ba9482; margin-left:15px; }
+.home .h-tools { padding:34px 0 48px; scroll-margin-top:85px; }
+.home h2 { margin:0; font-size:clamp(34px,3.2vw,45px); letter-spacing:-.045em; line-height:1.12; }
+.home .h-tools>p { margin:8px 0 21px; font-size:15px; color:var(--muted,#596574); line-height:1.5; }
+.home .h-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.home .h-card { width:100%; display:flex; flex-direction:column; text-align:left; color:var(--ink,#172538); padding:19px 19px 20px; background:var(--surface,white); border:1px solid var(--line,#dce3eb); border-radius:10px; transition:border-color .15s,box-shadow .15s; }
+.home .h-card:hover { border-color:#a5b9d9; box-shadow:0 3px 12px #20395b0c; }
+.home .h-card-top { display:flex; justify-content:space-between; align-items:flex-start; width:100%; margin-bottom:15px; }
+.home .h-icon { width:36px; height:36px; border-radius:8px; display:grid; place-items:center; }
+.home .h-icon svg { width:21px; height:21px; }
+.home .h-blue { background:#e7eefc; color:#486bc3; }
+.home .h-purple { background:#eee9f9; color:#8668b3; }
+.home .h-teal { background:#e3f3ef; color:#4f8d81; }
+.home .h-orange { background:#fbecdf; color:#b47b4f; }
+.home .h-card-arrow { color:#8996a6; }
+.home .h-card-arrow svg { width:15px; height:15px; }
+.home .h-card strong { font-size:16px; font-weight:650; letter-spacing:-.018em; line-height:1.3; }
+.home .h-summary { color:var(--muted,#596574); font-size:13px; line-height:1.5; margin-top:6px; }
+html.dark .home .h-figure { background-color:#202a3a; background-image:radial-gradient(#405168 .8px,transparent .9px); }
+html.dark .home .h-rotation { stroke:#9ab7ec; }
+html.dark .home .h-reflection { stroke:#cba696; }
+@media(max-width:900px) {
+  .home .h-hero { gap:22px; }
+  .home h1 { font-size:clamp(48px,6.3vw,61px); }
+  .home .h-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:680px) {
+  .home .h-hero { grid-template-columns:1fr; gap:27px; padding:33px 0 26px; }
+  .home h1 { font-size:clamp(46px,9vw,60px); margin:15px 0; }
+  .home .h-intro p { font-size:15px; }
+  .home .h-graph { height:235px; }
+  .home .h-actions { margin-top:20px; }
+  .home .h-tools { padding-top:26px; }
+  .home .h-grid { gap:10px; }
+  .home .h-card { padding:15px; }
+}
+@media(max-width:420px) {
+  .home .h-grid { grid-template-columns:1fr; }
+  .home .h-card { padding:16px; }
+}
+
+.ag-tools,.ag-actions,.ag-walk,.ag-group,.ag-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ag-tools{margin-bottom:.7rem}
+.ag-label{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem}
+.ag-tools button,.ag-actions button,.ag-walk button,.ag-tools select,.ag-walk select{font:inherit;font-size:.82rem}
+.ag-status{flex-basis:100%;margin:.1rem 0 0;font-size:.85rem;line-height:1.4}
+.ag-frame{overflow:hidden;border:1px solid var(--line,#d7dfdc);border-radius:12px;background:#fcfcfa}
+.ag-frame svg{display:block;width:100%;height:auto;max-height:65vh;touch-action:none;user-select:none;cursor:grab}
+.ag-frame svg:active{cursor:grabbing}
+.ag-frame svg g[role=button]:focus-visible{outline:2px solid var(--accent,#146b65)}
+.ag-actions{justify-content:space-between;margin-top:.6rem}
+.ag-gen{border-inline-start:4px solid var(--ag-color)!important}
+.ag-walk{padding-top:.75rem;margin-top:.8rem;border-top:1px solid var(--line,#d7dfdc)}
+.ag-path{flex-basis:100%;overflow-wrap:anywhere;color:var(--ink,#203341);font:500 .86rem/1.6 ui-monospace,monospace}
+.ag-error:empty{display:none}
+.ag-error{font-size:.84rem;color:#992d19}
+</style>
+<body><header><nav><button id="brand" data-go="inicio"><svg width="36" height="38" viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4 35 13V30L20 38 5 30V13Z M5 30 20 4 35 30Z"/><g fill="currentColor"><circle cx="20" cy="4" r="3"/><circle cx="35" cy="13" r="3"/><circle cx="5" cy="13" r="3"/><circle cx="20" cy="38" r="3"/><circle cx="35" cy="30" r="3"/><circle cx="5" cy="30" r="3"/></g></svg>Algebra<span>Lab</span></button><button data-go="inicio" id="first">Início</button><button id="tools">Ferramentas</button><button data-go="guia">Guia</button><button id="theme" aria-label="Alternar tema"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 13A9 9 0 1 1 11 3A8 8 0 0 0 21 13Z"/></svg></button></nav></header>
+<main id="root" tabindex="-1"></main><script>"use strict";
+const {group,generated,generators,isSubgroup,subgroups,witness,cosets,quotient,covers}=(()=>{
+                     
+              
+            
+                  
+                
+                                       
+               
+                  
+             
+                  
+                  
+                    
+ 
+
+                           
+const groups = new Map               ()
+const lattices = new WeakMap                   ()
+const seq = (n        ) => Array.from({length: n}, (_, i) => i)
+const sorted = (xs                  ) => Array.from(xs).sort((a, b) => a - b)
+const mod = (a        , n        ) => ((a % n) + n) % n
+
+function gcd(a        , b        )         {
+  while (b) [a, b] = [b, a % b]
+  return a
+}
+
+function checkSize(n        ) {
+  if (!Number.isSafeInteger(n) || n < 1 || n > 256)
+    throw new Error("A ordem do grupo deve estar entre 1 e 256.")
+}
+
+function make(name        , op        , labels          , gens          , operation         , relation        )        {
+  const n = labels.length
+  checkSize(n)
+  const table = new Uint8Array(n * n)
+  const inv = Array        (n)
+  const orders = Array        (n)
+  let exp = 1
+  let abelian = true
+  for (let a = 0; a < n; a++) {
+    for (let b = 0; b < n; b++) {
+      const value = operation(a, b)
+      table[a*n+b] = value
+      if (b < a && table[b*n+a] !== value) abelian = false
+      if (value === 0) inv[a] = b
+    }
+  }
+  const mul          = (a, b) => table[a*n+b]
+  for (let a = 0; a < n; a++) {
+    let k = 1, power = a
+    while (power !== 0 && k <= n) {
+      power = mul(power, a)
+      k++
+    }
+    if (power !== 0 || k > n) throw new Error("Operação de grupo inválida.")
+    orders[a] = k
+    exp = exp / gcd(exp, k) * k
+  }
+  return {name, op, labels, gens: gens.filter(x => x !== 0), mul, inv, orders, exp, abelian, relation}
+}
+
+function powerLabel(letter        , k        )         {
+  return k === 0 ? "" : k === 1 ? letter : letter + "^" + k
+}
+
+function cycleLabel(p          )         {
+  const seen = new Set        ()
+  let result = ""
+  for (let i = 0; i < p.length; i++) {
+    if (seen.has(i)) continue
+    const cycle           = []
+    for (let j = i; !seen.has(j); j = p[j]) {
+      seen.add(j)
+      cycle.push(j + 1)
+    }
+    if (cycle.length > 1) result += "(" + cycle.join(" ") + ")"
+  }
+  return result || "e"
+}
+
+function permutationGroup(family        , n        )        {
+  if (n < 1 || n > 5) throw new Error("O grau de permutação deve estar entre 1 e 5.")
+  const perms             = []
+  function enumerate(prefix          , remaining          , odd         ) {
+    if (!remaining.length) {
+      if (family === "S" || !odd) perms.push(prefix)
+      return
+    }
+    remaining.forEach((v, i) => enumerate([...prefix, v], remaining.filter(x => x !== v), odd !== (i % 2 === 1)))
+  }
+  enumerate([], seq(n), false)
+  const index = new Map(perms.map((p,i) => [p.join(","), i]))
+  const compose          = (a,b) => index.get(perms[b].map(i => perms[a][i]).join(",")) 
+  const g = make(family+n, "∘", perms.map(cycleLabel), [], compose, "Composição de permutações da direita para a esquerda.")
+  g.gens = generators(g, seq(perms.length))
+  g.perms = perms
+  return g
+}
+
+function build(code        )        {
+  if (code.includes("X")) {
+    const parts = code.split("X")
+    if (parts.length !== 2) throw new Error("O produto direto requer dois fatores.")
+    const a = group(parts[0]), b = group(parts[1])
+    const n = a.labels.length, size = n * b.labels.length
+    checkSize(size)
+    return make(a.name+" × "+b.name, "·", seq(size).map(i => "("+a.labels[i%n]+", "+b.labels[Math.floor(i/n)]+")"),
+      [...a.gens, ...b.gens.map(i => n*i)], (i,j) => a.mul(i%n,j%n)+n*b.mul(Math.floor(i/n),Math.floor(j/n)),
+      "O produto é calculado coordenada a coordenada.")
+  }
+  const semi = /^T(\d+)_(\d+)_(\d+)$/.exec(code)
+  if (semi) {
+    const [n, m, raw] = semi.slice(1).map(Number)
+    checkSize(n); checkSize(m); checkSize(n*m)
+    if (!Number.isSafeInteger(raw)) throw new Error("Parâmetro da ação inválido.")
+    const k = raw % n, action = [1 % n]
+    for (let j = 1; j <= m; j++) action.push(action[j-1]*k % n)
+    if (gcd(n,k) !== 1 || action[m] !== action[0]) throw new Error("A ação requer k invertível módulo n e k^m ≡ 1 (mod n).")
+    return make("C"+n+" ⋊ C"+m, "·", seq(n*m).map(i => powerLabel("a",i%n)+powerLabel("b",Math.floor(i/n)) || "e"),
+      [1%n,m > 1 ? n : 0], (x,y) => (x%n+action[Math.floor(x/n)]*(y%n))%n + n*((Math.floor(x/n)+Math.floor(y/n))%m),
+      "a^"+n+" = b^"+m+" = e, bab⁻¹ = a^"+k)
+  }
+  if (code === "V4") return make(code, "·", ["e","a","b","c"], [1,2], (a,b) => a^b, "a² = b² = c² = e, ab = ba = c.")
+  if (code === "Q8") {
+    // Entries encode the signed product of two positive units; the low bit is the sign.
+    const units = [[0,2,4,6],[2,1,6,5],[4,7,1,2],[6,4,3,1]]
+    return make(code,"·",["1","−1","i","−i","j","−j","k","−k"],[2,4],
+      (a,b) => units[a>>1][b>>1] ^ ((a^b)&1), "i² = j² = k² = ijk = −1.")
+  }
+  const simple = /^([CZDSA])(\d+)$/.exec(code)
+  if (!simple) throw new Error("Código de grupo desconhecido.")
+  const family = simple[1], n = Number(simple[2])
+  checkSize(n)
+  if (family === "S" || family === "A") return permutationGroup(family,n)
+  if (family === "D") {
+    checkSize(2*n)
+    return make(code,"·",seq(2*n).map(x => powerLabel("r",x%n)+(x >= n ? "s" : "") || "e"), [1%n,n],
+      (a,b) => mod(a%n + (a<n ? b%n : -(b%n)),n) + ((a<n) !== (b<n) ? n : 0),
+      "r^"+n+" = s² = e, srs = r⁻¹.")
+  }
+  const additive = family === "Z"
+  return make(code,additive ? "+" : "·",seq(n).map(i => additive ? String(i) : powerLabel("a",i) || "e"),[1%n],
+    (a,b) => (a+b)%n, additive ? "Adição módulo "+n+"." : "a^"+n+" = e.")
+}
+
+function group(code        )        {
+  const key = code.replace(/\s+/g,"").replace(/×/g,"X").toUpperCase()
+  const cached = groups.get(key)
+  if (cached) return cached
+  const g = build(key)
+  groups.set(key,g)
+  return g
+}
+
+function valid(g       , x        )          {
+  return Number.isInteger(x) && x >= 0 && x < g.labels.length
+}
+
+function generated(g       , seeds          )           {
+  if (!seeds.every(x => valid(g,x))) throw new Error("Gerador fora do grupo.")
+  const steps = [...new Set(seeds)].filter(x => x !== 0)
+  const queue = [0], seen = new Set(queue)
+  for (let i = 0; i < queue.length; i++) {
+    for (const s of steps) {
+      const v = g.mul(queue[i],s)
+      if (!seen.has(v)) { seen.add(v); queue.push(v) }
+    }
+  }
+  return sorted(queue)
+}
+
+function generators(g       , H          )           {
+  let seen = new Set([0])
+  const seeds           = []
+  for (const h of [...H].sort((a,b) => g.orders[b]-g.orders[a] || a-b)) {
+    if (!seen.has(h)) {
+      seeds.push(h)
+      seen = new Set(generated(g,seeds))
+    }
+  }
+  return seeds
+}
+
+function isSubgroup(g       , H          )          {
+  const members = new Set(H)
+  if (!members.has(0) || !H.every(h => valid(g,h)) || g.labels.length % members.size !== 0) return false
+  for (const a of members) for (const b of members) if (!members.has(g.mul(a,b))) return false
+  return true
+}
+
+function subgroups(g       )             {
+  if (g.labels.length > 64) throw new Error("A enumeração de subgrupos aceita grupos de ordem até 64.")
+  const cached = lattices.get(g)
+  if (cached) return cached.map(H => H.slice())
+  const list = [[0]], seen = new Set(["0"])
+  for (let i = 0; i < list.length; i++) {
+    const H = list[i], members = new Set(H), seeds = generators(g,H)
+    for (let x = 1; x < g.labels.length; x++) {
+      if (members.has(x)) continue
+      const K = generated(g,[...seeds,x]), key = K.join(",")
+      if (!seen.has(key)) { list.push(K); seen.add(key) }
+    }
+  }
+  list.sort((a,b) => {
+    if (a.length !== b.length) return a.length - b.length
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]
+    return 0
+  })
+  lattices.set(g,list)
+  return list.map(H => H.slice())
+}
+
+function requireSubgroup(g       , H          ) {
+  if (!isSubgroup(g,H)) throw new Error("O conjunto deve ser um subgrupo.")
+}
+
+function witness(g       , H          )                {
+  requireSubgroup(g,H)
+  const members = new Set(H)
+  for (let a = 0; a < g.labels.length; a++)
+    if (H.some(h => !members.has(g.mul(g.mul(a,h),g.inv[a])))) return a
+  return null
+}
+
+function cosets(g       , H          , right = false)             {
+  requireSubgroup(g,H)
+  const result             = [], seen = new Set        ()
+  for (let a = 0; a < g.labels.length; a++) {
+    if (seen.has(a)) continue
+    const block = sorted(new Set(H.map(h => right ? g.mul(h,a) : g.mul(a,h))))
+    block.forEach(x => seen.add(x))
+    result.push(block)
+  }
+  return result
+}
+
+function quotient(g       , H          )        {
+  if (witness(g,H) !== null) throw new Error("O quociente requer um subgrupo normal.")
+  const blocks = cosets(g,H), classOf           = []
+  blocks.forEach((block,i) => block.forEach(x => { classOf[x] = i }))
+  return make(g.name+"/H", g.op, blocks.map(block => block[0]===0 ? "H" : g.labels[block[0]]+(g.op==="+" ? "+H" : "H")), [...new Set(g.gens.map(x => classOf[x]))],
+    (a,b) => classOf[g.mul(blocks[a][0],blocks[b][0])], "Operação induzida pelo produto dos representantes.")
+}
+
+function covers(subs            )                    {
+  const sets = subs.map(H => new Set(H))
+  const smaller = subs.map(A => subs.map((B,j) => A.length < B.length && A.every(x => sets[j].has(x))))
+  const edges                    = []
+  for (let a = 0; a < subs.length; a++) for (let b = 0; b < subs.length; b++)
+    if (smaller[a][b] && !smaller[a].some((intermediate,c) => intermediate && smaller[c][b])) edges.push([a,b])
+  return edges
+}
+
+return {group,generated,generators,isSubgroup,subgroups,witness,cosets,quotient,covers}})();
+const {home}=(()=>{
+
+
+const tools = [
+  ['explorar', 'Explorador de grupos', 'Conheça os elementos, a ordem e as propriedades de cada grupo.', 'book', 'blue'],
+  ['grafo', 'Grafo de Cayley', 'Siga os geradores e veja como eles conectam os elementos.', 'graph', 'purple'],
+  ['subgrupos', 'Subgrupos', 'Encontre subgrupos e investigue os elementos que os geram.', 'layers', 'teal'],
+  ['classes', 'Classes laterais', 'Compare as partições à esquerda e à direita de um subgrupo.', 'orbit', 'orange'],
+  ['reticulado', 'Reticulado de subgrupos', 'Visualize as relações de inclusão entre os subgrupos.', 'lattice', 'purple'],
+  ['tabela', 'Tabela de Cayley', 'Consulte o resultado da operação para cada par de elementos.', 'table', 'teal'],
+  ['quociente', 'Grupos quocientes', 'Explore classes laterais e a operação no grupo quociente.', 'quotient', 'orange'],
+  ['geometria', 'Simetrias geométricas', 'Aplique rotações e reflexões a um polígono regular.', 'geometry', 'blue']
+];
+
+const icons = {
+  book: '<path d="M3 5.5c3-1 5.8-.5 9 1.4 3.2-1.9 6-2.4 9-1.4v13c-3-1-5.8-.5-9 1.4-3.2-1.9-6-2.4-9-1.4zM12 7v12"/>',
+  graph: '<path d="m7 6 10 3M6 8l3 9m2 0 6-6"/><circle cx="5" cy="5.5" r="2.4"/><circle cx="19" cy="9.5" r="2.4"/><circle cx="9.5" cy="19" r="2.4"/>',
+  layers: '<path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+  orbit: '<ellipse cx="12" cy="12" rx="9" ry="5" transform="rotate(-38 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="5" transform="rotate(38 12 12)"/><circle cx="12" cy="12" r="1"/>',
+  lattice: '<path d="m11 5-5.5 5.5m7.5-5.5 5.5 5.5M5.5 13.5 11 19m7.5-5.5L13 19"/><circle cx="12" cy="4" r="1.8"/><circle cx="4.5" cy="12" r="1.8"/><circle cx="19.5" cy="12" r="1.8"/><circle cx="12" cy="20" r="1.8"/>',
+  table: '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M9 4v16m5.5-16v16"/>',
+  quotient: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m6 18 6-12m1 12 6-12"/>',
+  geometry: '<path d="m12 3 8.7 5v9L12 22l-8.7-5V8zM12 3v19" /><path d="m4 8 16 9" stroke-dasharray="2.5 3"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  diagonal: '<path d="M6 18 18 6M7 6h11v11"/>'
+};
+
+function icon(name) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
+}
+
+const palette = [
+  ['#dce7ff', '#6481bf'], ['#e3ddf7', '#9784bb'], ['#f4dce6', '#b98096'],
+  ['#f8e3cc', '#bd966b'], ['#e7edcc', '#99a86d'], ['#ceebe4', '#70a99d']
+];
+const superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+
+function graphMarkup(n) {
+  const g = group('D' + n);
+  const coords = Array.from({ length: n * 2 }, (_, i) => {
+    const angle = -Math.PI / 2 + (i % n) * 2 * Math.PI / n;
+    const radius = i < n ? 133 : 71;
+    return [210 + radius * Math.cos(angle), 159 + radius * Math.sin(angle)];
+  });
+  let edges = '';
+  function edge(a, b, rotation) {
+    const [x, y] = coords[a], [u, v] = coords[b];
+    const midX = (x + u) / 2, midY = (y + v) / 2;
+    const angle = Math.atan2(v - y, u - x) * 180 / Math.PI;
+    edges += '<g class="' + (rotation ? 'h-rotation' : 'h-reflection') + '"><path d="M' + x + ' ' + y + 'L' + u + ' ' + v + '"/>';
+    if (rotation) edges += '<path d="m-4 -3 5 3-5 3" transform="translate(' + midX + ' ' + midY + ') rotate(' + angle + ')" class="h-head"/>';
+    edges += '</g>';
+  }
+  for (let i = 0; i < n * 2; i++) {
+    edge(i, g.mul(i, 1), true);
+    if (i < n) edge(i, g.mul(i, n), false);
+  }
+  const nodes = coords.map(([x, y], i) => {
+    const k = i % n, [fill, stroke] = palette[k];
+    const label = (k ? 'r' + (k === 1 ? '' : superscripts[k]) : '') + (i >= n ? 's' : k ? '' : 'e');
+    return '<g transform="translate(' + x + ' ' + y + ')"><circle r="15" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2"/><text class="h-node-label" text-anchor="middle" dy=".33em">' + label + '</text></g>';
+  }).join('');
+  return '<svg class="h-graph" role="img" aria-label="Grafo de Cayley do grupo diedral de ordem ' + (2 * n) + '. As rotações percorrem dois ciclos e as reflexões unem os ciclos." viewBox="0 0 420 318">' + edges + nodes + '</svg>';
+}
+
+function home(el, go) {
+  const cards = tools.map(([id, title, summary, symbol, color]) =>
+    '<button class="h-card" data-route="' + id + '"><span class="h-card-top"><span class="h-icon h-' + color + '">' + icon(symbol) + '</span><span class="h-card-arrow">' + icon('diagonal') + '</span></span><strong>' + title + '</strong><span class="h-summary">' + summary + '</span></button>'
+  ).join('');
+  el.innerHTML = `<div class="home">
+    <section class="h-hero" aria-labelledby="h-title">
+      <div class="h-intro"><div class="h-kicker"><span></span>Laboratório de álgebra abstrata</div>
+        <h1 id="h-title">Teoria dos grupos<br><em>em movimento.</em></h1>
+        <p>Explore grupos finitos com grafos, tabelas e simetrias. Escolha um exemplo e descubra como seus elementos se relacionam.</p>
+        <div class="h-actions"><button class="h-primary" data-route="explorar">Explorar grupos ${icon('arrow')}</button><button class="h-guide" data-route="guia">${icon('book')} Guia</button></div>
+      </div>
+      <figure class="h-figure"><div class="h-figure-top"><strong>Grafo de Cayley</strong><select aria-label="Grupo do grafo de Cayley"><option value="6">D₆ · Hexágono</option><option value="4">D₄ · Quadrado</option><option value="3">D₃ · Triângulo</option></select></div>
+        <div class="h-plot"></div><figcaption><span class="h-key h-key-r"></span>Rotação <i>r</i><span class="h-key h-key-s"></span>Reflexão <i>s</i></figcaption>
+      </figure>
+    </section>
+    <section class="h-tools" id="ferramentas" aria-labelledby="h-tools-title"><h2 id="h-tools-title">Ferramentas</h2>
+      <p>Escolha uma ferramenta para investigar a estrutura de um grupo.</p>
+      <div class="h-grid">${cards}</div>
+    </section></div>`;
+  const select = el.querySelector('.h-figure select');
+  const plot = el.querySelector('.h-plot');
+  function draw() { plot.innerHTML = graphMarkup(Number(select.value)); }
+  select.addEventListener('change', draw);
+  draw();
+  for (const link of el.querySelectorAll('[data-route]')) {
+    link.addEventListener('click', () => go(link.dataset.route, link.dataset.route === 'explorar' ? 'D' + select.value : undefined));
+  }
+}
+
+
+return {home}})();
+const {graph,lattice}=(()=>{
+
+
+const NS = 'http://www.w3.org/2000/svg'
+const W = 860, H = 510
+const palette = ['#385bb0', '#c34b38', '#24846b', '#8e4d9e', '#b77512', '#447f9c']
+const ink = '#203341', border = '#adbac3', accent = '#146b65'
+let figureId = 0
+
+function html(parent, tag, label = '', cls = '') {
+  const e = document.createElement(tag)
+  if (cls) e.className = cls
+  if (label) e.textContent = label
+  parent.append(e)
+  return e
+}
+function svg(parent, tag, attrs, label) {
+  const e = document.createElementNS(NS, tag)
+  for (const [key, value] of Object.entries(attrs)) e.setAttribute(key, value)
+  if (label !== undefined) e.textContent = label
+  parent.append(e)
+  return e
+}
+function button(parent, label, action, title = '') {
+  const e = html(parent, 'button', label)
+  e.type = 'button'
+  if (title) { e.title = title; e.setAttribute('aria-label', title) }
+  e.addEventListener('click', action)
+  return e
+}
+function selectBox(parent, label, values, handler) {
+  const wrap = html(parent, 'label', label + ' ', 'ag-label')
+  const e = html(wrap, 'select')
+  values.forEach(([value, name]) => { const opt = html(e, 'option', name); opt.value = value })
+  e.addEventListener('change', () => handler(e.value))
+  return e
+}
+function download(blob, filename) {
+  const a = document.createElement('a')
+  const url = URL.createObjectURL(blob)
+  a.href = url; a.download = filename; a.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1200)
+}
+function stage(el, title, file) {
+  const id = 'ag-' + (++figureId)
+  const tools = html(el, 'div', '', 'ag-tools row')
+  const frame = html(el, 'div', '', 'ag-frame')
+  const canvas = svg(frame, 'svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-label': title, role: 'group' })
+  svg(canvas, 'title', {}, title)
+  svg(canvas, 'rect', { width: W, height: H, fill: '#fcfcfa' })
+  const defs = svg(canvas, 'defs', {})
+  const map = svg(canvas, 'g', { 'font-family': 'Arial, sans-serif' })
+  const actions = html(el, 'div', '', 'ag-actions row')
+  let k = 1, x = 0, y = 0, skipClick = false
+  const pointers = new Map()
+  const interaction = { moveNode:null }
+  const transform = () => map.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + k + ')')
+  function zoom(factor, p = { x: W / 2, y: H / 2 }) {
+    const next = Math.min(8, Math.max(.2, k * factor))
+    x = p.x - (p.x - x) * next / k; y = p.y - (p.y - y) * next / k
+    k = next; transform()
+  }
+  const reset = () => { k = 1; x = 0; y = 0; transform() }
+  function pos(e) {
+    return new DOMPoint(e.clientX, e.clientY).matrixTransform(canvas.getScreenCTM().inverse())
+  }
+  const mid = (a,b) => ({ x: (a.x + b.x)/2, y: (a.y + b.y)/2 })
+  const dist = (a,b) => Math.hypot(a.x - b.x, a.y - b.y)
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(-Math.sign(e.deltaY)*.15), pos(e)) }, { passive:false })
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return
+    const p = pos(e)
+    if (!pointers.size) skipClick = false
+    const node=e.target.closest('[data-node]')
+    pointers.set(e.pointerId, {p, origin:p, index:node ? +node.getAttribute('data-node') : null})
+    e.target.setPointerCapture(e.pointerId)
+  })
+  canvas.addEventListener('pointermove', e => {
+    const active = pointers.get(e.pointerId)
+    if (!active) return
+    const next = pos(e)
+    const other = [...pointers].find(([i]) => i !== e.pointerId)?.[1].p
+    if (other) {
+      const before = mid(other, active.p), after = mid(other, next)
+      zoom(dist(other,next)/Math.max(.01,dist(other,active.p)), before)
+      x += after.x - before.x; y += after.y - before.y; skipClick = true
+    } else {
+      if (!skipClick && dist(active.origin, next) < 4) return
+      if(active.index!==null && interaction.moveNode) {
+        skipClick=true
+        canvas.setPointerCapture(e.pointerId)
+        interaction.moveNode(active.index,(next.x-x)/k,(next.y-y)/k)
+        active.p=next
+        return
+      }
+      x += next.x - active.p.x; y += next.y - active.p.y; skipClick = true
+    }
+    active.p = next; transform()
+  })
+  for (const kind of ['pointerup','pointercancel']) canvas.addEventListener(kind,e=>pointers.delete(e.pointerId))
+  canvas.addEventListener('click', e => { if(skipClick && e.detail !== 0) { e.stopPropagation(); e.preventDefault() } },true)
+  const controls = html(actions,'div','','ag-group')
+  button(controls, '−', () => zoom(1/1.25), 'Diminuir zoom')
+  button(controls, '+', () => zoom(1.25), 'Aumentar zoom')
+  button(controls, 'Enquadrar', reset)
+  const outputs = html(actions,'div','','ag-group')
+  function blob() {
+    const clone = canvas.cloneNode(true)
+    return new Blob([new XMLSerializer().serializeToString(clone)], {type:'image/svg+xml;charset=utf-8'})
+  }
+  button(outputs, 'SVG', () => download(blob(),file+'.svg'), 'Exportar SVG')
+  const error = html(el,'div','','ag-error')
+  button(outputs, 'PNG', async () => {
+    const img = new Image(), url = URL.createObjectURL(blob())
+    try {
+      img.src = url; await img.decode()
+      const out = document.createElement('canvas'); out.width = W*2; out.height = H*2
+      out.getContext('2d').drawImage(img,0,0,out.width,out.height)
+      const png = await new Promise(resolve => out.toBlob(resolve,'image/png'))
+      if (!png) throw Error()
+      download(png,file+'.png')
+    } catch { error.textContent = 'Não foi possível exportar o PNG neste navegador.' }
+    finally { URL.revokeObjectURL(url) }
+  }, 'Exportar PNG')
+  return {id,tools,defs,map,reset,frame,interaction}
+}
+
+function vertices(parent, pos, labels, style, onSelect) {
+  pos.forEach(([x,y],i) => {
+    const {r,fill,stroke,width,text,tip} = style(i)
+    const node = svg(parent,'g',{ transform:'translate('+x+' '+y+')', role:'button', tabindex:0, 'data-node':i, 'aria-label':tip || labels[i], cursor:'pointer' })
+    svg(node,'title',{},tip || labels[i])
+    svg(node,'circle',{r,fill,stroke,'stroke-width':width})
+    const size = Math.max(7,Math.min(14, r*2.8/Math.max(2,Array.from(labels[i]).length)))
+    svg(node,'text',{x:0,y:1,'text-anchor':'middle','dominant-baseline':'central','font-size':size,'font-weight':'600',fill:text||ink},labels[i])
+    node.addEventListener('click',()=>onSelect(i))
+    node.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();onSelect(i)} })
+  })
+}
+function ring(ids, pos, cx,cy,rx,ry, offset=-Math.PI/2) {
+  ids.forEach((id,i) => {
+    const a=offset+2*Math.PI*i/ids.length
+    pos[id]=ids.length===1?[cx,cy]:[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]
+  })
+}
+function layout(g, gens, mode) {
+  const ids = g.labels.map((_,i)=>i), p = []
+  if(mode==='circular' || !gens.length){ ring(ids,p,W/2,H/2,W*.43,H*.42); return p }
+  // Each orbit of right multiplication by a generator is a left coset.
+  const s = gens.reduce((best,v)=>g.orders[v]>g.orders[best]?v:best,gens[0])
+  const seen = new Set(), cycles = []
+  for(const a of ids) {
+    if(seen.has(a))continue
+    const orbit=[]; let v=a
+    while(!seen.has(v)){seen.add(v); orbit.push(v); v=g.mul(v,s)}
+    cycles.push(orbit)
+  }
+  if(cycles.length===1){ring(cycles[0],p,W/2,H/2,W*.43,H*.42); return p}
+  if(cycles.length===2 && mode==='auto' && cycles[0].length>2){
+    // Align adjacent cosets using the second generator whenever possible.
+    const t=gens.find(v=>cycles[1].includes(v))
+    const outer=t===undefined?cycles[1]:cycles[0].map(a=>g.mul(a,t))
+    ring(cycles[0],p,W/2,H/2,W*.235,H*.225)
+    ring(outer,p,W/2,H/2,W*.43,H*.43)
+    return p
+  }
+  const cols=Math.ceil(Math.sqrt(cycles.length*W/H)), rows=Math.ceil(cycles.length/cols)
+  cycles.forEach((cycle,i)=>{
+    const col=i%cols,row=Math.floor(i/cols)
+    ring(cycle,p,(col+.5)*W/cols,(row+.5)*H/rows,W/cols*.36,H/rows*.36)
+  })
+  return p
+}
+const genColor = i => palette[i] || ('hsl('+Math.round((i*137.508)%360)+',50%,40%)')
+
+function graph(el,g,options={}) {
+  el.replaceChildren()
+  const n=g.labels.length
+  if(n>96){html(el,'p','O grafo de Cayley está disponível para grupos de até 96 elementos.','muted');return}
+  const chart=stage(el,'Grafo de Cayley de '+g.name,'grafo-cayley')
+  const gens=[...new Set(g.gens)].filter(v=>v!==0)
+  let mode='auto', start=Number.isInteger(options.start)&&options.start>=0&&options.start<n?options.start:0
+  let path=[start], steps=[]
+  const pinned=new Map()
+  const high = new Set(options.highlight || [])
+  const legend = html(chart.tools,'div','','ag-legend')
+  const add = selectBox(chart.tools,'Gerador',[],v=>{ if(v!==''){gens.push(+v); pinned.clear();update();chart.reset()} })
+  selectBox(chart.tools,'Disposição',[['auto','Automática'],['circular','Circular'],['geom','Geométrica']],v=>{mode=v;pinned.clear();draw();chart.reset()})
+  const status = html(chart.tools,'p','','ag-status muted')
+  const walk = html(el,'div','','ag-walk')
+  const startBox = selectBox(walk,'Início',g.labels.map((s,i)=>[i,s]),v=>pick(+v))
+  const stepButtons = html(walk,'span','','ag-group')
+  const undo = button(walk,'Desfazer passo',()=>{ if(steps.length){steps.pop();path.pop();draw()} })
+  const clear = button(walk,'Limpar caminho',()=>{path=[start];steps=[];draw()})
+  const trace = html(walk,'output','','ag-path')
+  function pick(i) {start=i;path=[i];steps=[];draw();options.select?.(i)}
+  function update(){
+    legend.replaceChildren();stepButtons.replaceChildren();add.replaceChildren()
+    const opt=html(add,'option','Adicionar…');opt.value=''
+    g.labels.forEach((s,i)=>{if(i && !gens.includes(i)){const o=html(add,'option',s);o.value=i}})
+    add.disabled=add.options.length===1
+    gens.forEach((s,i)=>{
+      const b=button(legend,g.labels[s]+' ×',()=>{gens.splice(i,1);path=[start];steps=[];pinned.clear();update()},'Remover gerador '+g.labels[s])
+      b.style.setProperty('--ag-color',genColor(i));b.className='ag-gen'
+      const step=button(stepButtons,'× '+g.labels[s],()=>{path.push(g.mul(path.at(-1),s));steps.push(s);draw()},'Multiplicar à direita por '+g.labels[s])
+      step.style.setProperty('--ag-color',genColor(i));step.className='ag-gen'
+    })
+    const size=Array.from(generated(g,gens)).length, components=n/size
+    status.textContent=components===1?'Grafo conexo · os geradores alcançam os '+n+' elementos.':components+' componentes · '+size+' elemento(s) por componente.'
+    draw()
+  }
+  function draw(){
+    chart.map.replaceChildren();chart.defs.replaceChildren()
+    const pos=layout(g,gens,mode), r=Math.min(23,Math.max(8,68/Math.sqrt(n)))
+    pinned.forEach((point,i)=>{pos[i]=point})
+    const final=path.at(-1)
+    startBox.value=start; undo.disabled=clear.disabled=!steps.length
+    trace.textContent=path.map((v,i)=>i?' × '+g.labels[steps[i-1]]+' → '+g.labels[v]:g.labels[v]).join('')
+    const traversed=new Set(steps.map((s,i)=>path[i]+','+s))
+    gens.forEach((s,j)=>{
+      const color=genColor(j), invol=g.orders[s]===2, marker=chart.id+'-tip-'+j
+      if(!invol){ const arr=svg(chart.defs,'marker',{id:marker,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:6,markerHeight:6,orient:'auto'});svg(arr,'path',{d:'M0 0 L8 4 L0 8 Z',fill:color}) }
+      pos.forEach(([x,y],i)=>{
+        const v=g.mul(i,s); if(invol && v<i)return
+        const [xx,yy]=pos[v], dx=xx-x,dy=yy-y,d=Math.hypot(dx,dy)||1
+        const bend=!invol && gens.some(t=>t!==s&&g.mul(v,t)===i)?Math.min(34,d*.2):0
+        const cx=(x+xx)/2-dy/d*bend,cy=(y+yy)/2+dx/d*bend
+        const da=Math.hypot(cx-x,cy-y)||1, db=Math.hypot(cx-xx,cy-yy)||1
+        const a=[x+(cx-x)*r/da,y+(cy-y)*r/da], b=[xx+(cx-xx)*(r+1)/db,yy+(cy-yy)*(r+1)/db]
+        const active=traversed.has(i+','+s)||(invol&&traversed.has(v+','+s))
+        const attrs={ d:'M'+a.join(' ')+' Q'+cx+' '+cy+' '+b.join(' '),fill:'none',stroke:color,'stroke-width':active?4:1.65,opacity:active?1:.78 }
+        if(!invol)attrs['marker-end']='url(#'+marker+')'
+        svg(chart.map,'path',attrs)
+      })
+    })
+    vertices(chart.map,pos,g.labels,i=>({r,fill:options.colors?.[i]||(high.has(i)?'#d2eee7':'#ffffff'),stroke:i===final?accent:high.has(i)?'#3b9382':border,width:i===final?3.7:high.has(i)?2.6:1.4,tip:g.labels[i]+' · ordem '+g.orders[i]}),pick)
+  }
+  chart.interaction.moveNode=(i,x,y)=>{pinned.set(i,[x,y]);draw()}
+  update()
+}
+
+function lattice(el,g,subs,selectedIndex,select) {
+  el.replaceChildren()
+  if(!subs.length){html(el,'p','Nenhum subgrupo disponível.','muted');return}
+  const chart=stage(el,'Diagrama de Hasse dos subgrupos de '+g.name,'diagrama-hasse')
+  const selection = html(chart.tools,'p','','ag-status muted')
+  const items=subs.map(s=>Array.from(s)), sizes=items.map(h=>h.length)
+  const orders=[...new Set(sizes)].sort((a,b)=>a-b)
+  const edges=covers(subs), normals=subs.map(h=>witness(g,h)===null)
+  const pos=[], per=orders.map(order=>sizes.flatMap((n,i)=>n===order?[i]:[]))
+  per.forEach((indices,level)=>indices.forEach((i,j)=>{
+    pos[i]=[64+(W-94)*(j+.5)/indices.length,orders.length===1?H/2:H-44-(H-88)*level/(orders.length-1)]
+  }))
+  const labels=sizes.map((v,i)=>v===1?'{'+g.labels[0]+'}':v===g.labels.length?'G':'H'+(i+1))
+  const r=Math.max(7,Math.min(22,310/Math.max(...per.map(a=>a.length)),160/orders.length))
+  let chosen=selectedIndex
+  function draw(){
+    chart.map.replaceChildren()
+    per.forEach((indices,j)=>{const y=pos[indices[0]][1];svg(chart.map,'line',{x1:48,x2:W-15,y1:y,y2:y,stroke:'#e2e6e7','stroke-dasharray':'3 6'});svg(chart.map,'text',{x:10,y:y+4,fill:'#596974','font-size':12},'|H|='+orders[j])})
+    edges.forEach(([a,b])=>{const active=a===chosen||b===chosen;svg(chart.map,'line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],stroke:active?accent:border,'stroke-width':active?3:1.5})})
+    vertices(chart.map,pos,labels,i=>({r,fill:i===chosen?'#146b65':normals[i]?'#def1e9':'#fff',text:i===chosen?'white':ink,stroke:i===chosen?ink:normals[i]?accent:border,width:i===chosen?3:1.4,tip:labels[i]+' = {'+items[i].map(v=>g.labels[v]).join(', ')+'}'+(normals[i]?' · normal':'')}),i=>{chosen=i;draw();select?.(i)})
+    selection.textContent=(items[chosen]?labels[chosen]+' · ordem '+sizes[chosen]+' · '+(normals[chosen]?'normal':'não normal')+'. ':'')+'Verde claro indica subgrupo normal. As linhas destacadas indicam inclusões imediatas do subgrupo selecionado.'
+  }
+  chart.interaction.moveNode=(i,x)=>{pos[i][0]=x;draw()}
+  draw()
+}
+
+
+return {graph,lattice}})();
+const {geometry}=(()=>{
+const tau = 2*Math.PI
+const range = n => Array.from({length:n}, (_,i) => i)
+const color = i => `hsl(${(207+i*137.508)%360} 58% 38%)`
+const letter = i => (i>=26 ? "A" : "")+String.fromCharCode(65+i%26)
+const vertex = (i,n) => [240-110*Math.sin(tau*i/n),148-110*Math.cos(tau*i/n)]
+const option = (text,i) => `<option value="${i}">${text}</option>`
+const point = (x,y,i,label,r) => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${color(i)}" stroke="var(--surface)" stroke-width="2"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" fill="white" font-size="${r+1}" font-weight="700">${label}</text></g>`
+const line = (a,b,attr="") => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${attr}/>`
+function polygon(n, dihedral, before, action, t, axis) {
+  const reflec = dihedral && action>=n
+  const axisAngle = Math.PI*(action%n)/n
+  const u = [-Math.sin(axisAngle),-Math.cos(axisAngle)]
+  let rotation = action%n
+  if(rotation>n/2) rotation-=n
+  const spin = -tau*rotation*t/n
+  const points = range(n).map(i => {
+    const j = before%n+(dihedral && before>=n ? -i : i)
+    const [px,py] = vertex(j,n)
+    const x=px-240,y=py-148
+    if(reflec) {
+      const dot=x*u[0]+y*u[1], c=Math.cos(Math.PI*t)
+      return [240+dot*u[0]+c*(x-dot*u[0]),148+dot*u[1]+c*(y-dot*u[1])]
+    }
+    return [240+x*Math.cos(spin)-y*Math.sin(spin),148+x*Math.sin(spin)+y*Math.cos(spin)]
+  })
+  const angle = Math.PI*axis/n
+  const dx=138*Math.sin(angle),dy=138*Math.cos(angle)
+  const guide = dihedral ? line([240-dx,148-dy],[240+dx,148+dy],'stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="5 5"') : ""
+  return `<circle cx="240" cy="148" r="110" fill="none" stroke="var(--line)" stroke-dasharray="3 5"/><polygon points="${points.map(p=>p.join(",")).join(" ")}" fill="var(--soft)" stroke="var(--accent)" stroke-width="2.5"/>${guide}<circle cx="240" cy="148" r="3" fill="var(--muted)"/>${points.map(([x,y],i)=>point(x,y,i,letter(i),n>22?9:13)).join("")}`
+}
+function permutation(g,before,after,t) {
+  const n=g.perms[before].length
+  const x = i => n===1 ? 240 : 52+376*i/(n-1)
+  return range(n).map(i => {
+    const dest=x(g.perms[before][i])*(1-t)+x(g.perms[after][i])*t
+    const start=[x(i),54],end=[dest,223]
+    const angle=Math.atan2(end[1]-start[1],end[0]-start[0])
+    const tip=[end[0]-19*Math.cos(angle),end[1]-19*Math.sin(angle)]
+    const wing = a => [tip[0]-11*Math.cos(angle+a),tip[1]-11*Math.sin(angle+a)].join(",")
+    return line(start,tip,`stroke="${color(i)}" stroke-width="2.5"`)+`<polygon points="${tip.join(",")} ${wing(.5)} ${wing(-.5)}" fill="${color(i)}"/>`
+  }).join("")+range(n).map(i => {
+    const dest=x(g.perms[before][i])*(1-t)+x(g.perms[after][i])*t
+    return point(x(i),54,i,i+1,16)+point(dest,223,i,i+1,16)+`<text x="${x(i)}" y="260" text-anchor="middle" fill="var(--muted)" font-size="14">${i+1}</text>`
+  }).join("")
+}
+
+function geometry(el,g,code) {
+  const family=/^([CZD])(\d+)$/i.exec(code)
+  const n=family ? Number(family[2]) : 0
+  const dihedral=family?.[1].toUpperCase()==="D"
+  if(!g.perms && (!n || n>32)) {
+    el.innerHTML='<section class="panel"><h2>Geometria</h2><p>Escolha um grupo cíclico ou diedral com até 32 vértices, ou um grupo de permutações, para explorar sua ação.</p></section>'
+    return
+  }
+  el.innerHTML=`<section class="panel"><h2>${g.perms?"Ação sobre permutações":"Simetrias no plano"}</h2><p>${g.perms?"Cada seta acompanha o número de origem até sua posição na linha inferior.":"Cada letra acompanha um vértice. As rotações positivas seguem o sentido anti-horário."}</p><div class="row"><label>Transformação <select data-element>${g.labels.map(option).join("")}</select></label><button class="primary" data-go>Aplicar</button><button data-inv>Aplicar inversa</button><button data-reset>Reiniciar</button></div>${dihedral?`<div class="row"><label>Eixo de reflexão <select data-axis>${range(n).map(i=>option(g.labels[n+i],i)).join("")}</select></label><button data-ref>Refletir</button></div>`:""}<svg data-figure viewBox="0 0 480 296" role="img" style="display:block;width:min(100%,600px);margin:12px auto"></svg><div class="formula" data-result aria-live="polite" aria-atomic="true"></div><p class="muted" data-map></p>${g.perms ? '<table data-notation style="border-spacing:.65em .15em;text-align:center"><caption>Notação em duas linhas</caption><tbody></tbody></table>' : ""}</section>`
+  const get=s=>el.querySelector(s)
+  const fig=get('[data-figure]'), pick=get('[data-element]'), axis=get('[data-axis]')
+  const result=get('[data-result]'), mapping=get('[data-map]')
+  pick.value=String(g.gens[0]??0)
+  let current=0,frame=0,revision=0
+  function draw(before,action,after,t) {
+    fig.innerHTML=g.perms ? permutation(g,before,after,t) : polygon(n,dihedral,before,action,t,Number(axis?.value??0))
+  }
+  function describe(prefix) {
+    const label=g.labels[current]
+    result.textContent=`${prefix} · Ordem de ${label} = ${g.orders[current]}`
+    const index=i=>((current%n+(dihedral && current>=n?-i:i))%n+n)%n
+    const pairs=g.perms ? g.perms[current].map((d,i)=>`${i+1} → ${d+1}`) : range(n).map(i=>`${letter(i)} → ${letter(index(i))}`)
+    mapping.textContent=(g.perms ? "Ciclos: "+(label==="e"?"identidade":label)+". Imagens: " : "Posições dos vértices: ")+pairs.join(", ")+"."
+    fig.setAttribute("aria-label",mapping.textContent)
+    if(g.perms) {
+      const cells = row => row.map(v=>`<td>${v+1}</td>`).join("")
+      const body=get("[data-notation] tbody")
+      body.innerHTML=`<tr><th scope="row">Origem</th>${cells(range(g.perms[current].length))}</tr><tr><th scope="row">Imagem</th>${cells(g.perms[current])}</tr>`
+    }
+  }
+  function apply(action) {
+    cancelAnimationFrame(frame)
+    const ticket=++revision, before=current, after=g.mul(action,before)
+    current=after
+    if(dihedral && action>=n) axis.value=String(action-n)
+    describe(`${g.labels[action]} ${g.op} ${g.labels[before]} = ${g.labels[current]}`)
+    const start=performance.now()
+    const duration=window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550
+    function tick(now) {
+      if(ticket!==revision || !fig.isConnected) return
+      const t=duration ? Math.min(1,Math.max(0,(now-start)/duration)) : 1
+      draw(before,action,after,t*t*(3-2*t))
+      if(t<1) frame=requestAnimationFrame(tick)
+    }
+    tick(start)
+  }
+  function reset(){
+    cancelAnimationFrame(frame); revision++; current=0
+    draw(0,0,0,1); describe("Identidade "+g.labels[0])
+  }
+  get('[data-go]').onclick=()=>apply(Number(pick.value))
+  get('[data-inv]').onclick=()=>apply(g.inv[Number(pick.value)])
+  get('[data-reset]').onclick=reset
+  if(axis) {
+    axis.onchange=()=>{
+      cancelAnimationFrame(frame); revision++
+      pick.value=String(n+Number(axis.value)); draw(current,0,current,1)
+    }
+    pick.onchange=()=>{if(Number(pick.value)>=n){axis.value=String(Number(pick.value)-n);axis.onchange()}}
+    get('[data-ref]').onclick=()=>apply(n+Number(axis.value))
+  }
+  reset()
+}
+
+
+return {geometry}})();
+const {guide}=(()=>{
+const lessons = [
+  ['explorar', 'Z12', 'Explorador de grupos',
+    'A ordem de um grupo finito é seu número de elementos. A ordem de um elemento a é o menor inteiro positivo m tal que aᵐ = e. Em notação aditiva, essa condição se escreve ma = 0.',
+    'Em ℤ₁₂, escolha 8 como primeiro operando e 4 como segundo. Confira a soma e o inverso de 8. Some 8 sucessivamente a partir de 0 até voltar ao ponto inicial.',
+    'A sequência 0, 8, 4, 0 dá ordem 3 para o elemento 8. O grupo todo tem ordem 12.'],
+  ['grafo', 'C6', 'Grafo de Cayley',
+    'Os vértices representam elementos. Cada aresta orientada indica a multiplicação pelo gerador associado a ela. Um caminho registra uma sequência de multiplicações.',
+    'Localize o neutro de C₆. Siga o mesmo gerador até voltar ao neutro e registre os vértices visitados.',
+    'O gerador percorre os seis elementos antes do primeiro retorno. O ciclo representa a relação r⁶ = e, escrevendo r para esse gerador.'],
+  ['subgrupos', 'Z12', 'Subgrupos',
+    'Um subgrupo contém o neutro e é fechado para produtos e inversos. O subgrupo gerado por um conjunto S, escrito ⟨S⟩, é o menor subgrupo que contém S.',
+    'Selecione apenas 4 em ℤ₁₂. Leia quais elementos pertencem ao subgrupo gerado. Acrescente esses elementos à seleção e confira o teste de subgrupo.',
+    'O conjunto {0, 4, 8} contém os inversos de seus elementos e todas as suas somas módulo 12. Seu índice é 12/3 = 4.'],
+  ['classes', 'D3', 'Classes laterais',
+    'Para H ≤ G e a ∈ G, a classe esquerda aH reúne os produtos ah, com h ∈ H. A classe direita Ha reúne os produtos ha. As classes esquerdas particionam G em blocos de tamanho |H|.',
+    'Escolha em D₃ um subgrupo de ordem 2 e tome uma rotação diferente do neutro como representante. Compare os elementos das classes esquerda e direita.',
+    'Cada classe contém dois elementos. As duas classes comparadas contêm a rotação escolhida, mas seus elementos de reflexão são diferentes.'],
+  ['reticulado', 'V4', 'Reticulado de subgrupos',
+    'Os nós são os subgrupos de G. Uma ligação direta entre H e K indica que um contém o outro e que nenhum subgrupo fica estritamente entre eles.',
+    'Em V₄, encontre o subgrupo trivial e o grupo inteiro. Conte os caminhos ascendentes entre eles e identifique a ordem do subgrupo intermediário de cada caminho.',
+    'Há três caminhos, cada um passando por um dos três subgrupos de ordem 2. Dois desses subgrupos distintos se intersectam apenas no neutro.'],
+  ['tabela', 'D3', 'Tabela de Cayley',
+    'A célula da linha a e da coluna b registra o produto ab. O grupo é abeliano quando ab = ba para todo par, o que torna a tabela simétrica em relação à diagonal principal.',
+    'Em D₃, encontre a célula que combina uma rotação de ordem 3 com uma reflexão. Inverta linha e coluna e compare os dois resultados.',
+    'Os produtos são reflexões distintas. Um único par com ab ≠ ba demonstra que D₃ é não abeliano.'],
+  ['quociente', 'Z12', 'Grupo quociente',
+    'Um subgrupo H é normal quando aH = Ha para todo a. Nesse caso as classes formam o grupo G/H, e o produto de duas classes independe dos representantes escolhidos.',
+    'Escolha em ℤ₁₂ o subgrupo de ordem 3. Na projeção, encontre as imagens de 1 e de 5. Some a classe de 1 a si mesma quatro vezes, acompanhando a tabela.',
+    'Como 5 − 1 = 4 pertence a H, os dois números têm a mesma imagem. A classe de 1 gera as quatro classes do quociente, que é isomorfo a C₄.'],
+  ['geometria', 'D4', 'Geometria e permutações',
+    'Uma ação associa a cada elemento do grupo uma transformação, respeitando o produto e o neutro. Em D₄ essas transformações são as simetrias do quadrado. Em Sₙ elas permutam n símbolos.',
+    'Aplique uma rotação de um quarto de volta ao quadrado e acompanhe um vértice. Aplique a inversa. Depois selecione S₃ no menu Grupo e acompanhe uma transposição na notação em duas linhas.',
+    'A inversa devolve o vértice à posição inicial. Em S₃ uma transposição troca dois símbolos e fixa o terceiro. Aplicada duas vezes, devolve todos às posições iniciais.']
+]
+
+function guide(el, go) {
+  el.innerHTML = `<h1>Guia de teoria dos grupos</h1>
+    <p>Um grupo é um conjunto com uma operação associativa, um elemento neutro e um inverso para cada elemento. Nos experimentos abaixo, faça uma previsão, teste-a e abra a resposta para comparar.</p>
+    <p class="muted">Usamos Cₙ para o grupo cíclico de ordem n, ℤₙ para a adição módulo n e Dₙ para as simetrias de um polígono regular de n lados. Assim, |Dₙ| = 2n.</p>
+    ${lessons.map(([page, code, title, concept, task, result]) => `
+      <section class="panel">
+        <h2>${title}</h2><p>${concept}</p>
+        <p><strong>Experimento.</strong> ${task}</p>
+        <button class="primary" data-lesson="${page}" data-code="${code}">Abrir experimento · ${code}</button>
+        <details><summary>Conferir a conclusão</summary><p>${result}</p></details>
+      </section>`).join('')}`
+  el.querySelectorAll('[data-lesson]').forEach(button => {
+    button.onclick = () => go(button.dataset.lesson, button.dataset.code)
+  })
+}
+
+return {guide}})();
+const {table}=(()=>{
+function cellColor(i) {
+  return i === 0 ? '#eef1f6' : 'hsl(' + Math.round(i * 137.508 % 360) + ',59%,86%)'
+}
+
+function table(el, g, H = [0], only = false) {
+  el.replaceChildren()
+  const items = g.labels.map((_, i) => i), members = new Set(H), pageSize = 12
+  let rowPage = 0, colPage = 0, a = 0, b = 0, ordered = []
+  el.innerHTML = `<style>
+    .ct-scroll{overflow:auto;margin:14px 0}.ct-grid{border-collapse:separate;border-spacing:2px;text-align:center}
+    .ct-grid th,.ct-grid td{white-space:nowrap;padding:0}.ct-grid th{background:var(--soft);padding:3px 7px}
+    .ct-grid th.ct-h{text-decoration:underline;text-underline-offset:4px}
+    .ct-grid th.ct-neutral{border:2px solid var(--accent)}
+    .ct-grid button{color:#192d47;min-width:44px;padding:6px;border-radius:5px;border:0}
+    .ct-grid button.ct-inv{border:2px dashed #506484}.ct-grid [data-cross]{box-shadow:inset 0 -3px #526886}
+    .ct-grid button[aria-pressed=true]{outline:3px solid #233f65;outline-offset:-3px}
+    .ct-answer{display:block;margin:16px 0;padding:12px 16px;background:var(--soft);border-radius:8px}
+    </style><div class="row"><label>Ordenar por <select data-sort><option value="natural">Ordem natural</option><option value="order">Ordem do elemento</option><option value="label">Rótulo</option><option value="sub">Subgrupo primeiro</option></select></label>
+    <label><input type="checkbox" data-only>Apenas H</label><label><input type="checkbox" checked data-color>Cores por resultado</label>
+    <button type="button" data-csv>Exportar CSV</button><button type="button" data-svg>Exportar SVG</button></div>
+    <output class="ct-answer" aria-live="polite"></output><div class="row" data-pages></div>
+    <div class="ct-scroll"><table class="ct-grid" aria-label="Tabela de Cayley"></table></div>
+    <p class="muted">Escolha uma célula para comparar os produtos. O sublinhado identifica H, a moldura nos cabeçalhos indica o neutro e as células tracejadas mostram pares inversos.</p>`
+  const get = s => el.querySelector(s), scope = get('[data-only]'), sort = get('[data-sort]'), color = get('[data-color]')
+  const grid = get('.ct-grid'), pages = get('[data-pages]')
+  scope.checked = only
+  function setSelection() {
+    const ab = g.mul(a,b), ba = g.mul(b,a)
+    get('output').textContent = g.labels[a]+' '+g.op+' '+g.labels[b]+' = '+g.labels[ab]+'  |  '+g.labels[b]+' '+g.op+' '+g.labels[a]+' = '+g.labels[ba]+'. '+(ab === ba ? 'Os elementos comutam.' : 'Os elementos não comutam.')
+    for (const node of grid.querySelectorAll('[data-r],[data-c]')) {
+      const r = node.dataset.r, c = node.dataset.c
+      node.toggleAttribute('data-cross', Number(r) === a || Number(c) === b)
+      if (r !== undefined && c !== undefined) node.setAttribute('aria-pressed', String(+r === a && +c === b))
+    }
+  }
+  function header(row, i, axis) {
+    const th = document.createElement('th')
+    th.textContent = g.labels[i]
+    th.scope = axis === 'r' ? 'row' : 'col'
+    th.dataset[axis] = i
+    th.classList.toggle('ct-h',members.has(i))
+    th.classList.toggle('ct-neutral',i === 0)
+    row.append(th)
+  }
+  function pageControl(name, current, update) {
+    const label = document.createElement('label'), select = document.createElement('select')
+    label.append(name+' ', select)
+    for (let start = 0; start < ordered.length; start += pageSize) {
+      select.add(new Option((start+1)+'–'+Math.min(start+pageSize,ordered.length),String(start/pageSize)))
+    }
+    select.value = current
+    select.onchange = () => { update(+select.value); draw(); pages.querySelectorAll('select')[name==='Linhas'?0:1]?.focus() }
+    pages.append(label)
+  }
+  function draw() {
+    ordered = [...(scope.checked ? H : items)]
+    if (sort.value === 'order') ordered.sort((x,y) => g.orders[x]-g.orders[y] || x-y)
+    if (sort.value === 'sub') ordered.sort((x,y) => members.has(y)-members.has(x) || x-y)
+    if (sort.value === 'label') ordered.sort((x,y) => g.labels[x].localeCompare(g.labels[y],'pt-BR',{numeric:true}))
+    pages.replaceChildren()
+    if (ordered.length > pageSize) {
+      pageControl('Linhas',rowPage,i=>{rowPage=i})
+      pageControl('Colunas',colPage,i=>{colPage=i})
+    }
+    grid.replaceChildren()
+    const head = grid.createTHead().insertRow(), corner = document.createElement('th')
+    corner.textContent = g.op; head.append(corner)
+    const cols = ordered.slice(colPage*pageSize,(colPage+1)*pageSize)
+    cols.forEach(i=>header(head,i,'c'))
+    const body = grid.createTBody()
+    for (const i of ordered.slice(rowPage*pageSize,(rowPage+1)*pageSize)) {
+      const row = body.insertRow()
+      header(row,i,'r')
+      for (const j of cols) {
+        const value = g.mul(i,j), button = document.createElement('button')
+        button.type = 'button'; button.dataset.r = i; button.dataset.c = j; button.textContent = g.labels[value]
+        button.setAttribute('aria-label',g.labels[i]+' '+g.op+' '+g.labels[j]+' = '+g.labels[value])
+        button.style.background = color.checked ? cellColor(value) : '#f5f7fa'
+        button.classList.toggle('ct-inv',value===0)
+        row.insertCell().append(button)
+      }
+    }
+    setSelection()
+  }
+  grid.onclick = event => {
+    const cell = event.target.closest('button[data-r]')
+    if (cell) { a = +cell.dataset.r; b = +cell.dataset.c; setSelection() }
+  }
+  scope.onchange = sort.onchange = () => {
+    rowPage = colPage = 0
+    if (scope.checked && (!members.has(a) || !members.has(b))) a = b = 0
+    draw()
+  }
+  color.onchange = draw
+  function save(data,type,ext) {
+    const link = document.createElement('a'), url = URL.createObjectURL(new Blob([data],{type}))
+    link.href = url; link.download = 'cayley-'+g.name.replace(/[^\w-]/g,'_')+'.'+ext
+    link.click(); setTimeout(()=>URL.revokeObjectURL(url),1200)
+  }
+  function exportRows() {
+    return [[g.op,...ordered.map(i=>g.labels[i])],...ordered.map(i=>[g.labels[i],...ordered.map(j=>g.labels[g.mul(i,j)])])]
+  }
+  get('[data-csv]').onclick = () => save('\ufeff'+exportRows().map(row=>row.map(s=>'"'+s.replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8','csv')
+  get('[data-svg]').onclick = () => {
+    const rows = exportRows(), width = Math.max(52,Math.max(...g.labels.map(s=>s.length))*9+14), height = 32
+    const lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="'+rows.length*width+'" height="'+rows.length*height+'" font-family="sans-serif" font-size="14" text-anchor="middle"><title>Tabela de Cayley</title>']
+    rows.forEach((row,i)=>row.forEach((s,j)=>{
+      const x = j*width, y = i*height
+      const fill = i && j ? (color.checked ? cellColor(g.mul(ordered[i-1],ordered[j-1])) : '#f5f7fa') : '#dce6f2'
+      const label = s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+      lines.push('<rect x="'+x+'" y="'+y+'" width="'+(width-1)+'" height="31" fill="'+fill+'"/><text x="'+(x+width/2)+'" y="'+(y+21)+'" fill="#192d47">'+label+'</text>')
+    }))
+    lines.push('</svg>'); save(lines.join(''),'image/svg+xml;charset=utf-8','svg')
+  }
+  draw()
+}
+
+return {table}})();
+const {classes}=(()=>{
+
+
+
+function classes(el, g, H, a = 0, onSelect) {
+  el.replaceChildren()
+  const left = cosets(g,H), right = cosets(g,H,true), counterexample = witness(g,H)
+  const classLabel = values => '{'+values.map(x=>g.labels[x]).join(', ')+'}'
+  const pastel = i => 'hsl('+Math.round((205+i*137.508)%360)+',58%,85%)'
+  el.innerHTML = `<style>
+    .cs-pair{margin:16px 0}.cs-box{border-radius:10px;padding:12px 16px;border:1px solid var(--line);background:var(--bg)}
+    .cs-box output{display:block}.cs-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:9px;margin:16px 0}
+    .cs-card{text-align:left;color:#192d47;border:1px solid #b7c6d7;display:flex;flex-direction:column;align-items:flex-start;gap:3px;overflow-wrap:anywhere}
+    .cs-card:hover,.cs-card[aria-current=true]{color:#192d47;box-shadow:inset 0 0 0 2px #334e69}
+    .cs-ring{display:block;margin:14px auto;max-height:360px}.cs-note{display:block;margin:12px 0}
+    </style><div class="row"><label>Elemento g <select data-element></select></label></div>
+    <div class="grid cs-pair"><div class="cs-box"><strong>Classe à esquerda · gH</strong><output data-left></output></div>
+    <div class="cs-box"><strong>Classe à direita · Hg</strong><output data-right></output></div></div>
+    <p data-compare aria-live="polite"></p><div class="row" data-normal></div>
+    <p class="formula" data-lagrange></p><h3>Partição em classes laterais</h3>
+    <div class="row"><label>Lado <select data-side><option value="left">Esquerdas · gH</option><option value="right">Direitas · Hg</option></select></label>
+    <label>Visualização <select data-view><option value="blocks">Blocos</option><option value="ring">Circular</option><option value="graph">Grafo de Cayley</option></select></label></div>
+    <div data-drawing></div><div class="cs-list" data-list></div>`
+  const get = s => el.querySelector(s), picker = get('[data-element]'), side = get('[data-side]'), view = get('[data-view]')
+  const drawing = get('[data-drawing]'), list = get('[data-list]')
+  g.labels.forEach((label,i)=>picker.add(new Option(label,i)))
+  if (!Number.isInteger(a) || a < 0 || a >= g.labels.length) a = 0
+  function choose(i, notify = true) {
+    a = i; picker.value = String(a)
+    const l = left.find(block=>block.includes(a)), r = right.find(block=>block.includes(a))
+    get('[data-left]').textContent = g.labels[a]+'H = '+classLabel(l)
+    get('[data-right]').textContent = 'H'+g.labels[a]+' = '+classLabel(r)
+    const diff = l.find(x=>!r.includes(x))
+    get('[data-compare]').textContent = diff === undefined ? 'Para este elemento, gH = Hg.' : 'Para este elemento, gH ≠ Hg. '+g.labels[diff]+' pertence a gH e não pertence a Hg.'
+    const blocks = side.value === 'right' ? right : left
+    for (const [index,card] of Array.from(list.children).entries()) card.setAttribute('aria-current',String(blocks[index].includes(a)))
+    if (notify) onSelect?.(i)
+  }
+  picker.onchange = () => choose(+picker.value)
+  const normal = get('[data-normal]')
+  if (counterexample === null) normal.textContent = 'H é normal. As classes à esquerda e à direita coincidem para todo g.'
+  else {
+    const x = counterexample, h = H.find(i=>!H.includes(g.mul(g.mul(x,i),g.inv[x])))
+    const conjugate = g.mul(g.mul(x,h),g.inv[x])
+    const note = document.createElement('span')
+    note.textContent = 'H não é normal. Para g = '+g.labels[x]+' e h = '+g.labels[h]+', ghg⁻¹ = '+g.labels[conjugate]+' ∉ H.'
+    const button = document.createElement('button')
+    button.type = 'button'; button.textContent = 'Ver testemunha'; button.onclick = () => choose(x)
+    normal.append(note,button)
+  }
+  get('[data-lagrange]').textContent = 'Lagrange · |G| = [G : H] × |H| = '+left.length+' × '+H.length+' = '+g.labels.length
+  function ring(blocks) {
+    const ns = 'http://www.w3.org/2000/svg'
+    function add(parent,tag,attrs,label) {
+      const node = document.createElementNS(ns,tag)
+      for (const [key,v] of Object.entries(attrs)) node.setAttribute(key,v)
+      if (label !== undefined) node.textContent = label
+      parent.append(node); return node
+    }
+    const chart = add(drawing,'svg',{viewBox:'0 0 320 320',class:'cs-ring',role:'img','aria-label':'Partição circular em '+blocks.length+' classes de '+H.length+' elementos'})
+    const n = g.labels.length, radius = 110, length = 2*Math.PI*radius
+    let offset = 0
+    for (const [i,block] of blocks.entries()) {
+      const arc = length*block.length/n
+      const band = add(chart,'circle',{cx:160,cy:160,r:radius,fill:'none',stroke:pastel(i),'stroke-width':60,'stroke-dasharray':arc+' '+(length-arc),'stroke-dashoffset':-offset,transform:'rotate(-90 160 160)'})
+      add(band,'title',{},classLabel(block))
+      if (n <= 32) block.forEach((x,j)=>{
+        const angle = 2*Math.PI*((offset/length)+(j+.5)/n)-Math.PI/2
+        add(chart,'text',{x:160+radius*Math.cos(angle),y:160+radius*Math.sin(angle),'dominant-baseline':'central','text-anchor':'middle','font-size':Math.max(6,Math.min(13,26/g.labels[x].length)),fill:'#192d47'},g.labels[x])
+      })
+      offset += arc
+    }
+    add(chart,'text',{x:160,y:156,'text-anchor':'middle','font-size':32,fill:'var(--ink)'},String(blocks.length))
+    add(chart,'text',{x:160,y:180,'text-anchor':'middle','font-size':14,fill:'var(--muted)'},blocks.length === 1 ? 'classe' : 'classes')
+  }
+  function draw() {
+    drawing.replaceChildren(); list.replaceChildren()
+    const isRight = side.value === 'right', blocks = isRight ? right : left, colors = []
+    blocks.forEach((block,i)=>{
+      const rep = block[0], name = g.labels[rep], card = document.createElement('button')
+      const title = document.createElement('strong'), content = document.createElement('span'), caption = document.createElement('span')
+      card.type = 'button'; card.className = 'cs-card'; card.style.background = pastel(i)
+      title.textContent = isRight ? 'H'+name : name+'H'; content.textContent = classLabel(block)
+      caption.textContent = 'Representante '+name
+      card.append(title,content,caption); card.onclick = () => choose(rep)
+      list.append(card)
+      block.forEach(x=>{colors[x]=pastel(i)})
+    })
+    if (view.value === 'ring') ring(blocks)
+    if (view.value === 'graph') graph(drawing,g,{colors,start:a,select:i=>choose(i)})
+    choose(a,false)
+  }
+  side.onchange = view.onchange = draw
+  draw()
+}
+
+return {classes}})();
+const {}=(()=>{
+
+
+
+
+
+
+
+const $=s=>document.querySelector(s),root=$('#root')
+const pages={explorar:'Explorador de grupos',grafo:'Grafo de Cayley',subgrupos:'Subgrupos',classes:'Classes laterais',reticulado:'Reticulado de subgrupos',tabela:'Tabela de Cayley',quociente:'Grupo quociente',geometria:'Geometria e permutações'}
+const codes=['C1','C2','C6','C12','Z6','Z12','D3','D4','D6','S3','S4','S5','A4','A5','V4','Q8','C2xC4','T7_3_2']
+const fmt=s=>s.replace(/\^(\d+)/g,(_,n)=>[...n].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''))
+let code,g,H,a,page,subs,L,N,only=false
+const pref=(k,v)=>{try{if(v==null)return localStorage.getItem('alg-'+k);localStorage.setItem('alg-'+k,v)}catch{}}
+const set=S=>'{ '+S.map(i=>L[i]).join(', ')+' }'
+const options=(arr,v)=>arr.map((x,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+x+'</option>').join('')
+function change(c,h,x){
+ c=c.trim().toUpperCase().replace(/[×]/g,'X').replace(/\s/g,'')
+ if(c.length>40||!c||c.split('X').some(s=>/^D\d+$/.test(s)&&+s.slice(1)<3))throw Error('Escolha um código válido. Para Dₙ use n ≥ 3.')
+ const base=group(c)
+ g={...base,labels:base.labels.map(fmt)}
+ L=g.labels;N=L.length;code=c;subs=null
+ a=Number.isInteger(x)&&x>=0&&x<N?x:g.gens[0]||0
+ H=h&&isSubgroup(g,h)?[...new Set(h)].sort((i,j)=>i-j):generated(g,g.gens.slice(-1))
+}
+function sync(push=false){
+ const str=new URLSearchParams({p:page,g:code,h:H.join(','),a})
+ pref('state',String(str))
+ try{history[push?'pushState':'replaceState'](null,'','#'+str)}catch{}
+}
+function go(p,c){
+ if(c)change(c)
+ only=p==='ht';page=only?'tabela':p
+ sync(true);render();window.scrollTo(0,0);root.focus({preventScroll:true})
+}
+function restore(){
+ const s=new URLSearchParams(location.hash.slice(1)||pref('state')||'')
+ page=location.hash?s.get('p'):'inicio'
+ try{change(s.get('g')||'D6',s.has('h')?s.get('h').split(',').map(Number):null,s.has('a')?Number(s.get('a')):undefined)}catch{change('D6')}
+ only=false;render()
+}
+document.documentElement.classList.toggle('dark',pref('dark')==='1')
+$('#theme').onclick=()=>pref('dark',document.documentElement.classList.toggle('dark')?'1':'0')
+$('#tools').onclick=()=>{if(!$('#ferramentas'))go('inicio');$('#ferramentas').scrollIntoView()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b?.dataset.go)go(b.dataset.go)})
+window.onpopstate=restore
+function render(){
+ root.className=''
+ document.querySelectorAll('nav [data-go]').forEach(b=>b.classList.toggle('current',b.dataset.go===page))
+ document.title=(pages[page]|| (page==='guia'?'Guia':'Teoria dos grupos'))+' · AlgebraLab'
+ if(page==='guia'){root.className='lab';return guide(root,go)}
+ if(!Object.hasOwn(pages,page))return home(root,go)
+ root.className='lab'
+ root.innerHTML=`<div class="row"><label>Ferramenta <select id="module">${Object.entries(pages).map(([k,v])=>'<option value="'+k+'" '+(k===page?'selected':'')+'>'+v+'</option>').join('')}</select></label>
+ <label>Grupo <select id="preset">${[...new Set([code,...codes.map(x=>x.toUpperCase())])].map(c=>'<option value="'+c+'">'+group(c).name+'</option>').join('')}</select></label>
+ <button id="custom">Configurar grupo</button><button id="share">Copiar link</button></div>
+ <form hidden id="form" class="panel"><label>Código <input maxlength="40" required id="code"></label> <button class="primary">Aplicar</button>
+ <p>Use Cn ou Zn (1 a 256), Dn (3 a 128), Sn ou An (1 a 5), V4 ou Q8. Para produtos diretos, escreva C2xD4, por exemplo. Para Cₙ ⋊ Cₘ, use Tn_m_k, como T7_3_2, com ação x ↦ kx módulo n. Ordem máxima 256.</p><strong role="alert"></strong></form>
+ <h1>${pages[page]} <span class="muted">· ${g.name}</span></h1><div id="sub"></div><div id="view"></div>`
+ $('#module').onchange=e=>go(e.target.value)
+ $('#preset').onchange=e=>go(page,e.target.value)
+ $('#code').value=code
+ $('#custom').onclick=()=>{$('#form').hidden=!$('#form').hidden;if(!$('#form').hidden)$('#code').select()}
+ $('#form').onsubmit=e=>{e.preventDefault();try{go(page,$('#code').value)}catch(err){$('#form strong').textContent=err.message}}
+ $('#share').onclick=async e=>{sync();try{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copiado'}catch{prompt('Copie o endereço',location.href)}}
+ const el=$('#view')
+ if(['subgrupos','reticulado','tabela','classes','quociente','grafo'].includes(page)){
+ subs=N<=64?subgroups(g):[...new Map([[0],H,L.map((_,i)=>i)].map(h=>[String(h),h])).values()]
+ subpanel()
+ }
+ if(page==='explorar')explore(el)
+ if(page==='geometria')geometry(el,g,code)
+ if(page==='grafo')graph(el,g,{highlight:H,start:a,select:i=>{a=i;sync()}})
+ if(page==='tabela')table(el,g,H,only)
+ if(page==='classes')classes(el,g,H,a,i=>{a=i;sync()})
+ if(page==='subgrupos')subview(el)
+ if(page==='reticulado'&&N<=64)lattice(el,g,subs,subs.findIndex(h=>String(h)===String(H)),i=>{H=subs[i];sync();subpanel()})
+ if(page==='quociente')quot(el)
+}
+function subpanel(){
+ const w=witness(g,H),ord=H.length
+ $('#sub').innerHTML=`<section class="panel"><div class="row"><label>Subgrupo H <select id="h">${options(subs.map((h,i)=>'H'+(i+1)+' · ordem '+h.length+' · ⟨'+(generators(g,h).map(x=>L[x]).join(', ')||L[0])+'⟩'),subs.findIndex(h=>String(h)===String(H)))}</select></label><b>Índice ${N/ord} · ${w===null?'Normal':'Não normal'}</b></div>
+ <p>H = ${set(H)}</p>${N>64?'<p>Enumeração completa e reticulado disponíveis até ordem 64. A lista parcial inclui o trivial, H e G. Construa outro H em Subgrupos.</p>':''}
+ <div class="row">${Object.entries({subgrupos:'Subgrupos',classes:'Classes',ht:'Tabela de H',grafo:'Grafo de G',reticulado:'Reticulado',quociente:'Quociente'}).filter(([k])=>k!==page).map(([k,v])=>'<button data-go="'+k+'">'+v+'</button>').join('')}</div></section>`
+ $('#h').onchange=e=>{H=subs[+e.target.value];sync();render()}
+}
+function explore(el){
+ el.innerHTML=`<div class="grid">${[['Ordem',N],['Expoente',g.exp],['Neutro',L[0]],['Abeliano',g.abelian?'Sim':'Não']].map(([t,v])=>'<div class="panel"><small>'+t+'</small><div style="font:32px Georgia">'+v+'</div></div>').join('')}</div>
+ <div class="panel"><h2>Operação em ${g.name}</h2><p>Geradores ${set(g.gens)} · ${fmt(g.relation)}</p>
+ <div class="row"><label>a <select id="a">${options(L,a)}</select></label>${g.op}<label>b <select id="b">${options(L,g.gens[1]||a)}</select></label><strong id="result" aria-live="polite"></strong></div>
+ <p id="props"></p><button id="cyclic">Explorar ⟨a⟩</button></div>
+ <div class="panel"><h2>Elementos</h2><input type="search" placeholder="Buscar elemento" aria-label="Buscar elemento"><p class="muted">Cada elemento aparece com sua ordem. Selecione um para usá-lo como a.</p><div class="chips"></div></div>`
+ function update(){
+ a=+$('#a').value;sync()
+ $('#result').textContent=' = '+L[g.mul(a,+$('#b').value)]
+ $('#props').textContent='Ordem de '+L[a]+' = '+g.orders[a]+' · Inverso = '+L[g.inv[a]]+' · ⟨'+L[a]+'⟩ = '+set(generated(g,[a]))
+ el.querySelectorAll('.chips button').forEach((b,i)=>b.classList.toggle('active',i===a))
+ }
+ $('.chips').innerHTML=L.map((l,i)=>'<button>'+l+' <small>· '+g.orders[i]+'</small></button>').join('')
+ el.querySelectorAll('.chips button').forEach((b,i)=>b.onclick=()=>{$('#a').value=i;update()})
+ el.querySelector('input').oninput=e=>el.querySelectorAll('.chips button').forEach((b,i)=>b.hidden=!L[i].toLowerCase().includes(fmt(e.target.value.toLowerCase())))
+ $('#cyclic').onclick=()=>{H=generated(g,[a]);go('subgrupos')}
+ $('#a').onchange=$('#b').onchange=update;update()
+}
+function subview(el){
+ el.innerHTML=`<div class="panel"><h2>Gerar ou verificar um subconjunto</h2>
+ <p>Um subconjunto não vazio é subgrupo se, para todo par x, y nele, também contém xy⁻¹.</p>
+ <div class="chips">${L.map(l=>'<button aria-pressed="false">'+l+'</button>').join('')}</div>
+ <p role="status" id="test"></p><button id="gen" class="primary">Usar subgrupo gerado</button></div>
+ <div class="panel"><h2>${N<=64?'Todos os subgrupos':'Lista parcial'} · ${subs.length}</h2>
+ <div class="row"><select aria-label="Ordem" id="order"><option value="0">Qualquer ordem</option>${[...new Set(subs.map(h=>h.length))].map(n=>'<option>'+n+'</option>').join('')}</select>
+ <label><input type="checkbox" id="normal">Normais</label><label><input type="checkbox" id="cyc">Cíclicos</label></div><p></p><div class="grid" id="results"></div></div>`
+ const pick=new Set()
+ function verify(){
+ const s=[...pick],h=generated(g,s)
+ $('#test').textContent=(isSubgroup(g,s)?'É subgrupo. ':s.length?'Não é subgrupo. Falta '+L[h.find(x=>!pick.has(x))]+'. ':'Seleção vazia. ')+'Subgrupo gerado = '+set(h)
+ $('#gen').onclick=()=>{H=h;sync();render()}
+ }
+ el.querySelectorAll('.chips button').forEach((b,i)=>b.onclick=()=>{if(pick.has(i))pick.delete(i);else pick.add(i);b.setAttribute('aria-pressed',pick.has(i));verify()})
+ verify()
+ function filter(){
+ const box=$('#results');box.replaceChildren()
+ subs.forEach((h,i)=>{
+ const norm=witness(g,h)===null,cyc=h.some(x=>g.orders[x]===h.length)
+ if(+$('#order').value&&+$('#order').value!==h.length||$('#normal').checked&&!norm||$('#cyc').checked&&!cyc)return
+ const b=document.createElement('button')
+ b.textContent='H'+(i+1)+' · ordem '+h.length+(norm?' · normal':'')+(cyc?' · cíclico':'')+' '+set(h)
+ b.onclick=()=>{H=h;sync();render();$('#sub').scrollIntoView()};box.append(b)
+ })
+ if(!box.childElementCount)box.textContent='Nenhum resultado.'
+ }
+ $('#order').onchange=$('#normal').onchange=$('#cyc').onchange=filter;filter()
+}
+function quot(el){
+ const w=witness(g,H)
+ if(w!==null){
+ const h=H.find(x=>!H.includes(g.mul(g.mul(w,x),g.inv[w])))
+ el.innerHTML='<div class="panel"><h2>H não é normal</h2><p>Para g = '+L[w]+' e h = '+L[h]+', ghg⁻¹ = '+L[g.mul(g.mul(w,h),g.inv[w])]+' não pertence a H. Assim, gH ≠ Hg. Trocar o representante de H de e para h no produto H · g⁻¹H dá classes distintas, pois g⁻¹H ≠ hg⁻¹H. A operação depende da escolha dos representantes.</p><button data-go="classes">Comparar as classes</button></div>'
+ a=w;sync();return
+ }
+ const q=quotient(g,H)
+ el.innerHTML=`<div class="panel"><h2>Projeção canônica</h2><p>Ordem ${q.labels.length} · Neutro H · ${g.op==='+'?'(a + H) + (b + H) = (a + b) + H':'(aH)(bH) = (ab)H'}</p><div class="grid">${cosets(g,H).map((h,i)=>'<button aria-pressed="false" data-k="'+i+'">'+set(h)+' → '+q.labels[i]+'</button>').join('')}</div><p>Selecione uma classe para reuni-la em um único elemento. Selecione de novo para expandir.</p></div><div id="qt"></div><div id="qg"></div>`
+ el.querySelectorAll('[data-k]').forEach(b=>{const orig=b.textContent;b.onclick=()=>{const open=b.textContent===orig;b.textContent=open?q.labels[b.dataset.k]:orig;b.setAttribute('aria-pressed',open)}})
+ table($('#qt'),q,[0]);graph($('#qg'),q)
+}
+restore()
+
+
+return {}})();
+</script></body></html>

@@ -1,0 +1,20 @@
+name: Testes e build
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run build
+      - run: test -s dist/index.html
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: CHROME_PATH=$(which google-chrome) node tests/browser.js

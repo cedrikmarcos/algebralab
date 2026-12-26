@@ -1,0 +1,1 @@
+{"name":"algebralab","private":true,"type":"module","scripts":{"test":"node --test tests/*.mjs","build":"node build.mjs"}}

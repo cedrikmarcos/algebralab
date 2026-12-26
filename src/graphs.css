@@ -1,0 +1,15 @@
+.ag-tools,.ag-actions,.ag-walk,.ag-group,.ag-legend{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.ag-tools{margin-bottom:.7rem}
+.ag-label{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem}
+.ag-tools button,.ag-actions button,.ag-walk button,.ag-tools select,.ag-walk select{font:inherit;font-size:.82rem}
+.ag-status{flex-basis:100%;margin:.1rem 0 0;font-size:.85rem;line-height:1.4}
+.ag-frame{overflow:hidden;border:1px solid var(--line,#d7dfdc);border-radius:12px;background:#fcfcfa}
+.ag-frame svg{display:block;width:100%;height:auto;max-height:65vh;touch-action:none;user-select:none;cursor:grab}
+.ag-frame svg:active{cursor:grabbing}
+.ag-frame svg g[role=button]:focus-visible{outline:2px solid var(--accent,#146b65)}
+.ag-actions{justify-content:space-between;margin-top:.6rem}
+.ag-gen{border-inline-start:4px solid var(--ag-color)!important}
+.ag-walk{padding-top:.75rem;margin-top:.8rem;border-top:1px solid var(--line,#d7dfdc)}
+.ag-path{flex-basis:100%;overflow-wrap:anywhere;color:var(--ink,#203341);font:500 .86rem/1.6 ui-monospace,monospace}
+.ag-error:empty{display:none}
+.ag-error{font-size:.84rem;color:#992d19}
