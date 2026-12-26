@@ -24,3 +24,6 @@ Para todos os subgrupos enumerados, os testes conferiram fechamento, inversos, g
 Os produtos foram comparados com as ações nos vértices de triângulos e quadrados, com a composição das permutações de S3, S4 e A4, com as relações dos quatérnios e com a adição coordenada em C2 × C4. Essas verificações tratam da matemática usada nas visualizações.
 
 Uma amostra reprodutível de **2.048 triplas por grupo** verificou associatividade, identidade, inversos e divisibilidade das ordens em C256, D128, C16 × C16, S5, A5 e C17 ⋊ C8 (ação por multiplicação por 2). A geração do grupo inteiro foi conferida em cada caso.
+
+## Integração
+O fluxo [52014239806](https://github.com/cedrikmarcos/algebralab/actions/runs/52014239806) passou em Chrome com Playwright nas larguras 390 e 1280. Verifica as oito páginas, ausência de exceções e de transbordamento horizontal nos cenários testados, representação circular e no grafo, lados, bloqueio e construção de quocientes, reflexões, permutações, tema e acesso ao guia. O arquivo tests/browser.js inclui ainda os testes posteriores de exportação. Consulte Actions para o resultado por revisão.

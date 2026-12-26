@@ -25,3 +25,7 @@ Abra `dist/index.html` no navegador. O arquivo reúne a interface e o código de
 O núcleo trabalha com grupos finitos de ordem entre 1 e 256. A notação Dn designa o grupo de simetrias de um polígono regular de n lados, de ordem 2n. O módulo de quocientes exige um subgrupo normal. Para grupos maiores, a tabela tem até 65.536 células e o número de subgrupos depende da estrutura do grupo. O relatório de testes identifica os exemplos verificados exaustivamente e aqueles verificados por amostragem.
 
 [Relatório de testes](TEST_REPORT.md) · [Arquitetura](ARCHITECTURE.md) · [Histórico de alterações](CHANGELOG.md)
+
+[Usar o AlgebraLab](https://cedrikmarcos.github.io/algebralab/) · [Convenções e algoritmos](MATHEMATICAL_SPECIFICATION.md) · [Estado da versão](PROGRESS.md)
+
+Os testes de navegador em tests/browser.js usam Playwright no GitHub Actions. Para atualizar o site, gere dist/index.html, copie para index.html na raiz e valide os testes antes de integrar em main.

@@ -1,2 +1,5 @@
-# Fases 1–2
-Contrato definido. Núcleo, grafos e design em andamento. Próximo passo: integrar os módulos e validar cálculos.
+# Fase 6 · publicação e validação
+Oito ferramentas integradas, guia, modo escuro, URLs de compartilhamento e build portátil. Publicação configurada pelo GitHub Pages na raiz de main. Verifique o resultado de cada revisão na aba Actions. Atualize index.html a partir de dist/index.html ao alterar as fontes.
+A validação inicial passou nos 27 testes matemáticos e nos fluxos de navegador nas larguras 390 e 1280. Os testes subsequentes incluem os downloads.
+Limitações: telas emuladas em Chrome, sem auditoria formal de WCAG ou Lighthouse. A configuração compartilhada inclui grupo, subgrupo, elemento e ferramenta, sem posição de vértices ou histórico de passos. Diagramas densos podem exigir zoom e filtros. Próximo passo recomendado: validar em Safari e Android físicos com leitores de tela.
+A coordenação da sessão completou a especificação após interrupção da revisão por cota. Foram usados subagentes GPT-6.2 Astra em lotes para matemática, núcleo, grafos, design, interface, geometria, guia, auditoria e infraestrutura. A revisão independente de acessibilidade foi iniciada e não entregou relatório.

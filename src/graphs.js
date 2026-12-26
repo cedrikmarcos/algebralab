@@ -201,7 +201,7 @@ export function graph(el,g,options={}) {
     gens.forEach((s,i)=>{
       const b=button(legend,g.labels[s]+' ×',()=>{gens.splice(i,1);path=[start];steps=[];pinned.clear();update()},'Remover gerador '+g.labels[s])
       b.style.setProperty('--ag-color',genColor(i));b.className='ag-gen'
-      const step=button(stepButtons,'× '+g.labels[s],()=>{path.push(g.mul(path.at(-1),s));steps.push(s);draw()},'Multiplicar à direita por '+g.labels[s])
+      const step=button(stepButtons,g.op+' '+g.labels[s],()=>{path.push(g.mul(path.at(-1),s));steps.push(s);draw()},'Multiplicar à direita por '+g.labels[s])
       step.style.setProperty('--ag-color',genColor(i));step.className='ag-gen'
     })
     const size=Array.from(generated(g,gens)).length, components=n/size
@@ -214,7 +214,7 @@ export function graph(el,g,options={}) {
     pinned.forEach((point,i)=>{pos[i]=point})
     const final=path.at(-1)
     startBox.value=start; undo.disabled=clear.disabled=!steps.length
-    trace.textContent=path.map((v,i)=>i?' × '+g.labels[steps[i-1]]+' → '+g.labels[v]:g.labels[v]).join('')
+    trace.textContent=path.map((v,i)=>i?' '+g.op+' '+g.labels[steps[i-1]]+' → '+g.labels[v]:g.labels[v]).join('')
     const traversed=new Set(steps.map((s,i)=>path[i]+','+s))
     gens.forEach((s,j)=>{
       const color=genColor(j), invol=g.orders[s]===2, marker=chart.id+'-tip-'+j
@@ -253,14 +253,19 @@ export function lattice(el,g,subs,selectedIndex,select) {
   const labels=sizes.map((v,i)=>v===1?'{'+g.labels[0]+'}':v===g.labels.length?'G':'H'+(i+1))
   const r=Math.max(7,Math.min(22,310/Math.max(...per.map(a=>a.length)),160/orders.length))
   let chosen=selectedIndex
+  const filter=selectBox(chart.tools,'Exibir',[['all','Reticulado completo'],['adj','Recorte · vizinhos imediatos'],['normal','Recorte · normais'],...orders.map(n=>[String(n),'Recorte · ordem '+n])],()=>draw())
   function draw(){
     chart.map.replaceChildren()
     per.forEach((indices,j)=>{const y=pos[indices[0]][1];svg(chart.map,'line',{x1:48,x2:W-15,y1:y,y2:y,stroke:'#e2e6e7','stroke-dasharray':'3 6'});svg(chart.map,'text',{x:10,y:y+4,fill:'#596974','font-size':12},'|H|='+orders[j])})
-    edges.forEach(([a,b])=>{const active=a===chosen||b===chosen;svg(chart.map,'line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],stroke:active?accent:border,'stroke-width':active?3:1.5})})
+    const visible=i=>filter.value==='all'||(filter.value==='normal'?normals[i]:filter.value==='adj'?i===chosen||edges.some(([a,b])=>(a===chosen&&b===i)||(b===chosen&&a===i)):sizes[i]===Number(filter.value))
+    edges.forEach(([a,b])=>{if(!visible(a)||!visible(b))return;const active=a===chosen||b===chosen;svg(chart.map,'line',{x1:pos[a][0],y1:pos[a][1],x2:pos[b][0],y2:pos[b][1],stroke:active?accent:border,'stroke-width':active?3:1.5})})
     vertices(chart.map,pos,labels,i=>({r,fill:i===chosen?'#146b65':normals[i]?'#def1e9':'#fff',text:i===chosen?'white':ink,stroke:i===chosen?ink:normals[i]?accent:border,width:i===chosen?3:1.4,tip:labels[i]+' = {'+items[i].map(v=>g.labels[v]).join(', ')+'}'+(normals[i]?' · normal':'')}),i=>{chosen=i;draw();select?.(i)})
-    selection.textContent=(items[chosen]?labels[chosen]+' · ordem '+sizes[chosen]+' · '+(normals[chosen]?'normal':'não normal')+'. ':'')+'Verde claro indica subgrupo normal. As linhas destacadas indicam inclusões imediatas do subgrupo selecionado.'
+    chart.map.querySelectorAll('[data-node]').forEach(node=>{if(!visible(+node.dataset.node))node.remove()})
+    if(filter.value!=='all')svg(chart.map,'text',{x:8,y:15,fill:ink,'font-size':13},'Recorte parcial · apenas coberturas originais')
+    selection.textContent=(filter.value==='all'?'':'Recorte parcial. As arestas mantêm as coberturas originais. ')+(items[chosen]?labels[chosen]+' · ordem '+sizes[chosen]+' · '+(normals[chosen]?'normal':'não normal')+'. ':'')+'Verde claro indica subgrupo normal. As linhas destacadas indicam inclusões imediatas do subgrupo selecionado.'
   }
   chart.interaction.moveNode=(i,x)=>{pos[i][0]=x;draw()}
   draw()
 }
+
 

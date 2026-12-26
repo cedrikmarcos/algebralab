@@ -3,6 +3,7 @@ import { graph } from './graphs.js'
 
 export function classes(el, g, H, a = 0, onSelect) {
   el.replaceChildren()
+  const plus=g.op==='+'?' + ':''
   const left = cosets(g,H), right = cosets(g,H,true), counterexample = witness(g,H)
   const classLabel = values => '{'+values.map(x=>g.labels[x]).join(', ')+'}'
   const pastel = i => 'hsl('+Math.round((205+i*137.508)%360)+',58%,85%)'
@@ -27,8 +28,8 @@ export function classes(el, g, H, a = 0, onSelect) {
   function choose(i, notify = true) {
     a = i; picker.value = String(a)
     const l = left.find(block=>block.includes(a)), r = right.find(block=>block.includes(a))
-    get('[data-left]').textContent = g.labels[a]+'H = '+classLabel(l)
-    get('[data-right]').textContent = 'H'+g.labels[a]+' = '+classLabel(r)
+    get('[data-left]').textContent = g.labels[a]+plus+'H = '+classLabel(l)
+    get('[data-right]').textContent = 'H'+plus+g.labels[a]+' = '+classLabel(r)
     const diff = l.find(x=>!r.includes(x))
     get('[data-compare]').textContent = diff === undefined ? 'Para este elemento, gH = Hg.' : 'Para este elemento, gH ≠ Hg. '+g.labels[diff]+' pertence a gH e não pertence a Hg.'
     const blocks = side.value === 'right' ? right : left
@@ -79,10 +80,11 @@ export function classes(el, g, H, a = 0, onSelect) {
       const rep = block[0], name = g.labels[rep], card = document.createElement('button')
       const title = document.createElement('strong'), content = document.createElement('span'), caption = document.createElement('span')
       card.type = 'button'; card.className = 'cs-card'; card.style.background = pastel(i)
-      title.textContent = isRight ? 'H'+name : name+'H'; content.textContent = classLabel(block)
+      title.textContent = isRight ? 'H'+plus+name : name+plus+'H'; content.textContent = classLabel(block)
       caption.textContent = 'Representante '+name
       card.append(title,content,caption); card.onclick = () => choose(rep)
       list.append(card)
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)card.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,delay:Math.min(10,i)*25,fill:'backwards'})
       block.forEach(x=>{colors[x]=pastel(i)})
     })
     if (view.value === 'ring') ring(blocks)

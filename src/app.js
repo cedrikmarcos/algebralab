@@ -28,14 +28,14 @@ function sync(push=false){
  try{history[push?'pushState':'replaceState'](null,'','#'+str)}catch{}
 }
 function go(p,c){
- if(c)change(c)
+ if(c!==undefined)change(c)
  only=p==='ht';page=only?'tabela':p
  sync(true);render();window.scrollTo(0,0);root.focus({preventScroll:true})
 }
 function restore(){
  const s=new URLSearchParams(location.hash.slice(1)||pref('state')||'')
  page=location.hash?s.get('p'):'inicio'
- try{change(s.get('g')||'D6',s.has('h')?s.get('h').split(',').map(Number):null,s.has('a')?Number(s.get('a')):undefined)}catch{change('D6')}
+ try{change(s.get('g')||'D6',s.has('h')?s.get('h').split(',').slice(0,256).map(Number):null,s.has('a')?Number(s.get('a')):undefined)}catch{change('D6')}
  only=false;render()
 }
 document.documentElement.classList.toggle('dark',pref('dark')==='1')
@@ -135,7 +135,7 @@ function quot(el){
  if(w!==null){
  const h=H.find(x=>!H.includes(g.mul(g.mul(w,x),g.inv[w])))
  el.innerHTML='<div class="panel"><h2>H não é normal</h2><p>Para g = '+L[w]+' e h = '+L[h]+', ghg⁻¹ = '+L[g.mul(g.mul(w,h),g.inv[w])]+' não pertence a H. Assim, gH ≠ Hg. Trocar o representante de H de e para h no produto H · g⁻¹H dá classes distintas, pois g⁻¹H ≠ hg⁻¹H. A operação depende da escolha dos representantes.</p><button data-go="classes">Comparar as classes</button></div>'
- a=w;sync();return
+ el.querySelector('button').onclick=()=>{a=w};return
  }
  const q=quotient(g,H)
  el.innerHTML=`<div class="panel"><h2>Projeção canônica</h2><p>Ordem ${q.labels.length} · Neutro H · ${g.op==='+'?'(a + H) + (b + H) = (a + b) + H':'(aH)(bH) = (ab)H'}</p><div class="grid">${cosets(g,H).map((h,i)=>'<button aria-pressed="false" data-k="'+i+'">'+set(h)+' → '+q.labels[i]+'</button>').join('')}</div><p>Selecione uma classe para reuni-la em um único elemento. Selecione de novo para expandir.</p></div><div id="qt"></div><div id="qg"></div>`

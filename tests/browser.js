@@ -15,6 +15,13 @@ for(const width of [390,1280]){
   console.log(width,tool,await p.locator('h1').innerText())
   assert.equal(errors.length,0)
   assert.ok(await p.locator('#view').innerText())
+  if(['grafo','reticulado','tabela'].includes(tool)){
+   for(const ext of (tool==='tabela'?['CSV','SVG']:['SVG','PNG'])){
+    const download=p.waitForEvent('download')
+    await p.getByRole('button',{name:'Exportar '+ext,exact:true}).click()
+    assert.ok((await download).suggestedFilename().endsWith('.'+ext.toLowerCase()))
+   }
+  }
   if(tool==='classes'){
    for(const mode of ['ring','graph','blocks'])await p.locator('[data-view]').selectOption(mode)
    await p.locator('[data-side]').selectOption('right')
